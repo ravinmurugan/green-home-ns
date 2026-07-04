@@ -111,7 +111,7 @@ export default function ToolsPage() {
             </span>
             <h2 className="text-2xl font-bold mb-2">Which Rebates Do You Qualify For?</h2>
             <p className="text-green-100 text-sm leading-relaxed mb-4">
-              OHPA, Efficiency NS, NB Power Smart Saver, Island Prosperity, Enbridge HER+ — programs overlap and vary by province. 5 questions, instant result. Know your max amount before calling any installer.
+              OHPA, Efficiency NS HEA, SaveEnergyNB, efficiencyPEI, takeCHARGE, Ontario HRS — programs vary by province. 5 questions, instant result. Know your max amount before calling any installer.
             </p>
             <span className="bg-white text-green-700 font-semibold px-5 py-2 rounded-lg text-sm inline-block group-hover:bg-green-50 transition-colors">
               Check Eligibility →

@@ -8,12 +8,12 @@ const heatPumpFaqs = [
   {
     question: "How much does a heat pump cost in Nova Scotia?",
     answer:
-      "Installed costs depend on the system type. A ductless mini-split runs about $3,000–$8,000, a central ducted heat pump $8,000–$15,000, and a cold-climate heat pump $5,000–$12,000. Ground-source (geothermal) systems are $20,000–$40,000. Efficiency Nova Scotia rebates of up to $3,000 reduce these costs.",
+      "Installed costs depend on the system type. A ductless mini-split runs about $3,000–$8,000, a central ducted heat pump $8,000–$15,000, and a cold-climate heat pump $5,000–$12,000. Ground-source (geothermal) systems are $20,000–$40,000. Provincial and federal rebates can significantly reduce these costs — confirm current amounts on our rebates page.",
   },
   {
     question: "What heat pump rebates are available in Nova Scotia?",
     answer:
-      "Efficiency Nova Scotia offers up to $3,000 for a cold-climate heat pump (mini-split up to $2,000, central ducted up to $3,000). Income-qualified households can add up to $10,000 through the CleanHeat program, stacking to roughly $13,000. The federal Canada Greener Homes Grant closed to new applicants on February 12, 2024.",
+      "Oil-heated homes can access up to $15,000 through the Oil to Heat Pump Affordability Program (OHPA), delivered by Efficiency Nova Scotia (apply by July 31, 2026; funding is committed, so applicants may be placed on a standby list). Non-oil homes can combine a Home Energy Assessment rebate of up to $5,000 with the Moderate Income Rebate of up to $5,000. Income-qualified households may also qualify for free upgrades through HomeWarming. The federal Canada Greener Homes Grant closed to new applicants in February 2024.",
   },
   {
     question: "Do heat pumps work in Atlantic Canada winters?",
@@ -23,12 +23,12 @@ const heatPumpFaqs = [
   {
     question: "Which heat pump type is best for replacing oil heat?",
     answer:
-      "A central ducted cold-climate heat pump is usually the best fit for whole-home oil-to-electric conversions because it replaces the entire furnace and uses existing ductwork. Cold-climate units with an HSPF2 rating of 7.5 or higher qualify for the maximum provincial rebates.",
+      "A central ducted cold-climate heat pump is usually the best fit for whole-home oil-to-electric conversions because it replaces the entire furnace and uses existing ductwork. Cold-climate units with an HSPF2 Region V ≥ 6.6 (SEER2 ≥ 15.2) qualify for the maximum provincial rebates.",
   },
   {
     question: "What is the payback period for a heat pump in Nova Scotia?",
     answer:
-      "Replacing oil heat with a cold-climate heat pump typically pays back in about 4 to 7 years once rebates and reduced fuel costs are factored in. Over 60% of Atlantic Canada homes still heat with oil, so the savings from switching are among the highest in the country.",
+      "Replacing oil heat with a cold-climate heat pump typically pays back in about 4 to 7 years once rebates and reduced fuel costs are factored in. Atlantic Canada has the highest rate of home heating-oil use in Canada, so the savings from switching are among the highest in the country.",
   },
   {
     question: "Do I need an approved installer to get the rebate?",
@@ -48,7 +48,7 @@ const heatPumpTypes = [
     name: "Mini-Split (Ductless)",
     bestFor: "Single rooms, additions, no existing ductwork",
     cost: "$3,000 – $8,000",
-    rebate: "Up to $2,000 ENS",
+    rebate: "Rebate varies — see rebates page",
     pros: ["No ductwork needed", "Zone control", "Quiet operation", "Fast install (1 day)"],
     rating: "cold-climate" as const,
   },
@@ -56,7 +56,7 @@ const heatPumpTypes = [
     name: "Central Ducted Heat Pump",
     bestFor: "Whole-home replacement for existing forced-air systems",
     cost: "$8,000 – $15,000",
-    rebate: "Up to $3,000 ENS",
+    rebate: "Rebate varies — see rebates page",
     pros: ["Replaces entire furnace", "Uses existing ducts", "Even whole-home heating", "Best for oil-to-electric switch"],
     rating: "best-value" as const,
   },
@@ -64,7 +64,7 @@ const heatPumpTypes = [
     name: "Cold-Climate Heat Pump",
     bestFor: "NS primary heat source — rated to -30°C",
     cost: "$5,000 – $12,000",
-    rebate: "Up to $3,000 ENS",
+    rebate: "Rebate varies — see rebates page",
     pros: ["Works in NS winters", "Qualifies for max rebates", "Most efficient primary source", "Mitsubishi Hyper-Heat, Fujitsu Halcyon"],
     rating: "recommended" as const,
   },
@@ -106,8 +106,8 @@ export default function HeatPumpsPage() {
         <h2 className="font-bold text-xl mb-4">Why Heat Pumps Make Sense in Atlantic Canada Right Now</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
-            { stat: "60%+", label: "of Atlantic Canada homes still heat with oil — highest in Canada" },
-            { stat: "Up to $13,000", label: "NS provincial rebates (ENS $3K + CleanHeat up to $10K income-qualified)" },
+            { stat: "Highest", label: "Atlantic Canada has the highest rate of home heating-oil use in Canada" },
+            { stat: "Up to $15,000", label: "NS provincial rebates (OHPA — oil-heated homes)" },
             { stat: "Federal", label: "Greener Homes Grant CLOSED Feb 2024 — verify replacement at canada.ca" },
             { stat: "4–7 yrs", label: "typical payback period replacing oil with a cold-climate heat pump" },
           ].map((item) => (
@@ -158,7 +158,7 @@ export default function HeatPumpsPage() {
           {[
             { step: "1", title: "Check current rebate programs", desc: "Federal Greener Homes Grant closed Feb 2024. Visit canada.ca and your provincial program page before signing anything — programs change." },
             { step: "2", title: "Get 3 quotes from provincially-approved installers", desc: "Only provincially approved contractors qualify you for rebates. Use our directory to find rated installers in your province." },
-            { step: "3", title: "Choose your installer and equipment", desc: "Cold-climate units (HSPF2 ≥ 7.5) qualify for the maximum rebates. Confirm program eligibility with your installer before signing." },
+            { step: "3", title: "Choose your installer and equipment", desc: "Cold-climate units (HSPF2 Region V ≥ 6.6, SEER2 ≥ 15.2) qualify for the maximum rebates. Confirm program eligibility with your installer before signing." },
             { step: "4", title: "Installation day (1–3 days)", desc: "Mini-splits typically take 1 day. Central systems 2–3 days. Installer applies for ENS rebate on your behalf post-install." },
             { step: "5", title: "Submit provincial rebate claim", desc: "Installer applies for ENS or provincial rebate on your behalf post-install. Provincial rebates typically arrive in 4–8 weeks." },
           ].map((s) => (

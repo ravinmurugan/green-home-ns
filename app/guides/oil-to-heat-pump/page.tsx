@@ -5,27 +5,27 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Switching from Oil to Heat Pump in Atlantic Canada — 2026 Guide | GreenHomeNS",
   description:
-    "Complete guide for Atlantic Canadian homeowners switching from oil heat to a heat pump. Rebates up to $13,000 in NS, step-by-step process, and what to watch out for.",
+    "Complete guide for Atlantic Canadian homeowners switching from oil heat to a heat pump. Rebates up to $15,000 in NS, step-by-step process, and what to watch out for.",
 };
 
 const rebates = [
-  { province: "NS", programs: "ENS + CleanHeat", max: "$13,000", note: "CleanHeat up to $10K income-qualified" },
-  { province: "NB", programs: "NB Power Smart Saver", max: "$2,000", note: "Varies by unit type" },
-  { province: "PEI", programs: "Island Prosperity Fund", max: "$2,000", note: "Check princeedwardisland.ca" },
-  { province: "NL", programs: "NL Heat Pump Incentive", max: "$2,000", note: "Check newfoundlandpower.com" },
-  { province: "Federal", programs: "Greener Homes Grant", max: "CLOSED", note: "Closed Feb 12, 2024 — verify replacement at canada.ca" },
+  { province: "NS", programs: "Efficiency NS — OHPA", max: "$15,000", note: "Oil homes; apply by Jul 31 2026 (funding committed — standby list)" },
+  { province: "NB", programs: "SaveEnergyNB — Total Home Energy Savings", max: "$2,000", note: "Varies by unit type" },
+  { province: "PEI", programs: "efficiencyPEI", max: "$900", note: "$900/mini-split; confirm current amount at princeedwardisland.ca" },
+  { province: "NL", programs: "takeCHARGE Oil to Electric", max: "$22,000", note: "Up to $9,000 general; up to $22,000 income-qualified" },
+  { province: "Federal", programs: "Greener Homes Grant", max: "CLOSED", note: "Closed February 2024 — replaced by Canada Greener Homes Affordability Program (CGHAP); confirm at canada.ca" },
 ];
 
 const steps = [
   {
     n: "1",
     title: "Check your eligibility for rebates",
-    body: "Rebate programs change. Before signing anything, confirm which programs are active in your province. In NS: Efficiency NS (ENS) and CleanHeat. Federal: Greener Homes Grant closed Feb 2024 — check canada.ca for any replacement.",
+    body: "Rebate programs change. Before signing anything, confirm which programs are active in your province. In NS: Efficiency NS (ENS) Oil to Heat Pump Affordability Program (OHPA). Federal: Greener Homes Grant closed February 2024 — check canada.ca for any replacement.",
   },
   {
     n: "2",
     title: "Choose cold-climate rated equipment",
-    body: "Atlantic winters require cold-climate heat pumps rated HSPF2 ≥ 7.5, operable to at least -25°C. Standard units fail in winter and do NOT qualify for maximum rebates. Brands: Mitsubishi Hyper-Heat, Fujitsu Halcyon.",
+    body: "Atlantic winters require cold-climate heat pumps rated HSPF2 Region V ≥ 6.6 (SEER2 ≥ 15.2), operable to at least -25°C. Standard units fail in winter and do NOT qualify for maximum rebates. Brands: Mitsubishi Hyper-Heat, Fujitsu Halcyon.",
   },
   {
     n: "3",
@@ -70,7 +70,7 @@ export default function OilToHeatPumpPage() {
         </div>
         <h1 className="text-3xl font-bold mb-3">Switching from Oil Heat to a Heat Pump</h1>
         <p className="text-gray-600 text-lg leading-relaxed max-w-2xl">
-          Over 60% of Atlantic Canadian homes still heat with oil — the highest rate in Canada. With provincial rebates up to $13,000 in NS and oil prices staying high, the switch has never made more financial sense.
+          Atlantic Canada has the highest rate of home heating-oil use in Canada. With provincial rebates up to $15,000 in NS and oil prices staying high, the switch has never made more financial sense.
         </p>
       </div>
 
@@ -145,7 +145,7 @@ export default function OilToHeatPumpPage() {
         <h2 className="text-xl font-bold mb-4">What to Require in Every Quote</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {[
-            "Cold-climate rated unit (HSPF2 ≥ 7.5)",
+            "Cold-climate rated unit (HSPF2 Region V ≥ 6.6, SEER2 ≥ 15.2)",
             "Operating temperature to at least -25°C",
             "Provincially approved installer status confirmed",
             "Rebate paperwork handled by installer",

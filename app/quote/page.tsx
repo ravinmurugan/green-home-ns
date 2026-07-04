@@ -5,7 +5,7 @@ import QuoteForm from "./QuoteForm";
 export const metadata: Metadata = {
   title: "Get a Free Quote | GreenHomeNS",
   description:
-    "Get matched with a top-rated, certified heat pump or solar installer in Nova Scotia. Free, independent, and no obligation — plus rebate guidance worth up to $13,000.",
+    "Get matched with a top-rated, certified heat pump or solar installer in Nova Scotia. Free, independent, and no obligation — plus rebate guidance worth up to $15,000.",
 };
 
 const trust = [
@@ -27,7 +27,7 @@ export default function QuotePage() {
           </h1>
           <p className="text-green-100 text-lg leading-relaxed">
             Tell us about your home and we&apos;ll connect you with a certified heat pump or solar
-            installer — plus the exact rebates you qualify for, up to $13,000.
+            installer — plus the exact rebates you qualify for, up to $15,000.
           </p>
         </div>
       </section>

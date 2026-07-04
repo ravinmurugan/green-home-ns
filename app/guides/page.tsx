@@ -14,7 +14,7 @@ const situationCards = [
     iconBg: "bg-orange-100",
     iconColor: "text-orange-600",
     title: "I heat with oil & want to switch",
-    desc: "Up to $13,000 in stacked NS rebates. Find out which programs apply to you.",
+    desc: "Up to $15,000 in stacked NS rebates. Find out which programs apply to you.",
     href: "/guides/oil-to-heat-pump",
     cta: "Oil Switch Guide",
   },
@@ -58,7 +58,7 @@ const mistakes = [
   },
   {
     mistake: "Installing a standard heat pump (not cold-climate)",
-    fix: "Require HSPF2 ≥ 7.5 in your quote. Non-qualifying units lose rebate eligibility.",
+    fix: "Require HSPF2 Region V ≥ 6.6 (SEER2 ≥ 15.2) in your quote. Non-qualifying units lose rebate eligibility.",
   },
   {
     mistake: "Applying for programs in wrong order",
@@ -67,11 +67,11 @@ const mistakes = [
 ];
 
 const provinces = [
-  { code: "NS", max: "$13,000" },
-  { code: "NB", max: "$7,000" },
-  { code: "PEI", max: "$7,000" },
-  { code: "NL", max: "$7,000" },
-  { code: "ON", max: "$10,000" },
+  { code: "NS", max: "$15,000" },
+  { code: "NB", max: "$2,000" },
+  { code: "PEI", max: "$900" },
+  { code: "NL", max: "$22,000" },
+  { code: "ON", max: "$12,000" },
 ];
 
 export default function GuidesPage() {

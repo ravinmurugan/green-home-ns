@@ -218,9 +218,9 @@ export const newBrunswickInstallers: Installer[] = [
       certifications: 84,
     },
     description:
-      "Saint John's NB Power Smart Saver approved heat pump installer specializing in LG mini-split systems. Innovative Heating and Air Solutions handles cold-climate ductless installations for Greater Saint John homeowners switching from oil or baseboard heat. Energy Star certified equipment and NB Power rebate paperwork handled at no extra cost.",
+      "Saint John's SaveEnergyNB approved heat pump installer specializing in LG mini-split systems. Innovative Heating and Air Solutions handles cold-climate ductless installations for Greater Saint John homeowners switching from oil or baseboard heat. Energy Star certified equipment and NB Power rebate paperwork handled at no extra cost.",
     highlights: [
-      "NB Power Smart Saver approved installer",
+      "SaveEnergyNB approved installer",
       "LG mini-split certified — Energy Star efficient systems",
       "Cold-climate rated units for NB winters",
       "NB Power rebate paperwork included",

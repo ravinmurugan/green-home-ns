@@ -45,11 +45,11 @@ const articleContent: Record<string, React.ReactNode> = {
       <ol>
         <li><strong>Confirm eligibility</strong> using our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a>.</li>
         <li><strong>Get a quote from a certified installer</strong> — approval requires an eligible cold-climate system. Browse rated <a href="/installers">Nova Scotia installers</a>.</li>
-        <li><strong>Apply through Natural Resources Canada</strong> before July 31, 2026. Do not wait for the last day.</li>
+        <li><strong>Apply through Efficiency Nova Scotia</strong> (<a href="https://www.efficiencyns.ca/programs-rebates/oil-to-heat-pump-affordability-program">efficiencyns.ca</a>) before July 31, 2026 — NS delivers OHPA provincially; the federal NRCan portal does not serve Nova Scotia. Do not wait for the last day.</li>
       </ol>
       <h2>If You Miss the Window</h2>
       <p>OHPA is not the only support. Efficiency Nova Scotia rebates and NS Power incentives remain active for cold-climate heat pumps, and income-qualified households may access enhanced provincial support. See our <a href="/rebates">current NS rebates guide</a> for what stacks after OHPA closes.</p>
-      <p className="text-sm text-gray-500 mt-6">Program details change frequently. Confirm current status and deadlines directly with Natural Resources Canada before applying. Last verified July 2026.</p>
+      <p className="text-sm text-gray-500 mt-6">Program details change frequently. Nova Scotia residents apply and confirm current status through Efficiency Nova Scotia (efficiencyns.ca); the federal deadline is set by Natural Resources Canada. Last verified July 2026.</p>
     </div>
   ),
   "ohpa-program-2026-guide": (
@@ -63,8 +63,8 @@ const articleContent: Record<string, React.ReactNode> = {
       <p>As of early 2026, OHPA funding in Nova Scotia has been fully allocated and a standby list is in place. New applications are not being processed. NB and PEI have varying availability — check directly with your provincial program administrator.</p>
       <h2>What&apos;s Still Available in NS</h2>
       <ul>
-        <li><strong>Efficiency NS rebates (up to $3,000)</strong> — still active for ENS-approved installers and cold-climate units</li>
-        <li><strong>Moderate Income Rebate (up to $15,000)</strong> — check eligibility at efficiencyns.ca</li>
+        <li><strong>Home Energy Assessment (HEA) rebate (up to $5,000)</strong> — the standalone Efficiency NS Home Heating System Rebate closed Dec 31 2025; non-oil homes now go through the HEA rebate for ENS-approved installers and cold-climate units, while oil homes use OHPA (up to $15,000)</li>
+        <li><strong>Moderate Income Rebate (up to $5,000)</strong> — check eligibility at efficiencyns.ca</li>
         <li><strong>NS Power rebates</strong> — for NS Power account holders, separate program</li>
       </ul>
       <h2>Our Recommendation</h2>
@@ -83,7 +83,7 @@ const articleContent: Record<string, React.ReactNode> = {
       <h2>What to Ask Your Installer</h2>
       <ul>
         <li>What is the rated heating capacity at -15°C? At -25°C?</li>
-        <li>Is this unit HSPF2-rated at 7.5 or higher? (Required for most rebate programs)</li>
+        <li>Is this unit HSPF2 Region V rated 6.6 or higher (SEER2 ≥ 15.2)? (Required for most rebate programs)</li>
         <li>Do you have a backup heat strip or will we need supplemental heat?</li>
       </ul>
       <p>Every installer in our directory installs cold-climate rated systems. Check our <a href="/tools/heat-pump-sizer">Heat Pump Size Calculator</a> to verify you&apos;re being quoted the right capacity for your home.</p>

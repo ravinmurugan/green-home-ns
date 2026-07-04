@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://greenhomens.com"),
   title: "GreenHomeNS — Nova Scotia Heat Pump & Solar Installers",
   description:
-    "Find trusted heat pump and solar installers in Nova Scotia. Compare ratings, see rebates up to $13,000, and get free quotes from certified contractors.",
+    "Find trusted heat pump and solar installers in Nova Scotia. Compare ratings, see rebates up to $15,000, and get free quotes from certified contractors.",
   keywords: ["heat pump Nova Scotia", "solar panels Nova Scotia", "Efficiency NS rebate", "heat pump installer Halifax"],
   openGraph: {
     type: "website",

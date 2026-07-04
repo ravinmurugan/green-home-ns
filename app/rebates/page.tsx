@@ -30,32 +30,32 @@ const rebateFaqs = [
   {
     question: "What heat pump rebates are available in Nova Scotia in 2026?",
     answer:
-      "Efficiency Nova Scotia offers up to $3,000 for a cold-climate heat pump. Income-qualified households can add up to $10,000 through the CleanHeat program, stacking to a maximum of about $13,000. The federal Canada Greener Homes Grant closed to new applicants on February 12, 2024.",
+      "Homeowners replacing oil heat can get an upfront advance of up to $15,000 through the Oil to Heat Pump Affordability Program (OHPA) — up to $10,000 federal plus up to $5,000 NS top-up. Apply by July 31, 2026 (NS funding is fully committed, so new applicants go on a standby list). Non-oil homes can instead get up to $5,000 through the Home Energy Assessment (HEA) rebate, and moderate-income households can add the Moderate Income Rebate of up to $5,000. The federal Canada Greener Homes Grant closed to new applicants in February 2024.",
   },
   {
     question: "Which province has the highest heat pump rebates?",
     answer:
-      "Nova Scotia has the highest maximum at about $13,000 ($3,000 from Efficiency NS plus up to $10,000 from CleanHeat for income-qualified households). Ontario offers up to $5,000 via Enbridge HER+, while New Brunswick, PEI, and Newfoundland each cap their provincial heat pump rebate at $2,000.",
+      "Nova Scotia has the highest maximum at up to $15,000 through OHPA (up to $10,000 federal plus up to $5,000 NS top-up) for oil-heated homes. Newfoundland & Labrador's takeCHARGE Oil to Electric offers up to $9,000 (up to $22,000 income-qualified), Ontario's Home Renovation Savings offers up to $7,500 for air-source (up to $12,000 geothermal), New Brunswick caps at up to $2,000, and PEI offers up to $900 per mini-split.",
   },
   {
     question: "Is the Canada Greener Homes Grant still available?",
     answer:
-      "No. The federal Canada Greener Homes Grant closed to new applicants on February 12, 2024, for both heat pumps and solar. No new applications are being accepted. Provincial programs remain active. Verify any replacement federal program at canada.ca before applying.",
+      "No. The federal Canada Greener Homes Grant closed to new applicants in February 2024, for both heat pumps and solar. No new applications are being accepted. Its replacement, the Canada Greener Homes Affordability Program (CGHAP), is income-qualified and went live in Nova Scotia in June 2026, delivered by EfficiencyOne. Verify any federal program at canada.ca before applying.",
   },
   {
     question: "Can I stack provincial and federal rebates?",
     answer:
-      "Provincial rebates can often be combined with income-qualified programs — in Nova Scotia, Efficiency NS's $3,000 stacks with CleanHeat up to $10,000. Because the federal Greener Homes Grant is currently closed, there is no federal layer to add right now. Apply provincial first, then income-qualified programs in order.",
+      "Yes. In Nova Scotia, OHPA already combines the federal advance (up to $10,000) with the provincial top-up (up to $5,000) for up to $15,000 on oil-to-heat-pump conversions. Non-oil homes can combine the Home Energy Assessment rebate (up to $5,000) with the Moderate Income Rebate (up to $5,000) for up to $10,000. Apply through Efficiency Nova Scotia, which coordinates the federal and provincial layers.",
   },
   {
-    question: "What is the CleanHeat program?",
+    question: "What is OHPA (Oil to Heat Pump Affordability Program)?",
     answer:
-      "CleanHeat provides enhanced support of up to $10,000 for lower-income Nova Scotia households switching from oil, propane, or electric baseboard to clean electric heat. No-cost installation may be available for those meeting income thresholds, with priority for households spending more than 10% of income on energy.",
+      "OHPA gives Nova Scotia homeowners replacing oil heat with a heat pump an upfront advance of up to $15,000 (up to $10,000 federal + up to $5,000 NS top-up). Apply by July 31, 2026. NS funding is fully committed, so new applicants go on a standby list. Delivered by EfficiencyOne.",
   },
   {
     question: "Are there solar rebates in Nova Scotia?",
     answer:
-      "There is no active upfront solar grant, but NS Power's net metering program credits residential solar customers at the full retail electricity rate (about $0.185/kWh) for power exported to the grid. Credits roll monthly and settle annually, significantly shortening the payback period.",
+      "There is no active upfront solar grant, but NS Power's net metering program credits residential solar customers at the full retail electricity rate (about $0.191/kWh) for power exported to the grid. Credits roll monthly and settle annually, significantly shortening the payback period.",
   },
 ];
 
@@ -81,34 +81,34 @@ const PROVINCE_FULL: Record<string, string> = {
 };
 
 const PROVINCE_STATS: Record<string, { provincial: number; federal: number; total: number }> = {
-  NS:  { provincial: 3000,  federal: 0, total: 13000 },
+  NS:  { provincial: 5000,  federal: 10000, total: 15000 },
   NB:  { provincial: 2000,  federal: 0, total: 2000  },
-  PEI: { provincial: 2000,  federal: 0, total: 2000  },
-  NL:  { provincial: 2000,  federal: 0, total: 2000  },
-  ON:  { provincial: 5000,  federal: 0, total: 5000  },
+  PEI: { provincial: 900,   federal: 0, total: 900   },
+  NL:  { provincial: 9000,  federal: 0, total: 9000  },
+  ON:  { provincial: 7500,  federal: 0, total: 7500  },
 };
 
 const NS_STACKING_STEPS = [
-  { step: 1, label: "Efficiency NS Rebate", amount: "$3,000", color: "bg-blue-500", who: "Provincial" },
-  { step: 2, label: "CleanHeat (income-qualified)", amount: "+$10,000", color: "bg-green-500", who: "Provincial+" },
-  { step: 3, label: "Greener Homes Grant", amount: "CLOSED", color: "bg-gray-400", who: "Federal ⚠️" },
+  { step: 1, label: "OHPA — federal advance", amount: "$10,000", color: "bg-blue-500", who: "Federal" },
+  { step: 2, label: "OHPA — NS top-up", amount: "+$5,000", color: "bg-green-500", who: "Provincial" },
+  { step: 3, label: "OHPA total (oil homes)", amount: "$15,000", color: "bg-green-600", who: "Combined" },
 ];
 
 const PROVINCE_STACKING: Record<string, Array<{ step: number; label: string; amount: string; color: string; who: string }>> = {
   NB: [
-    { step: 1, label: "NB Power Smart Saver", amount: "$2,000", color: "bg-blue-500", who: "Provincial" },
+    { step: 1, label: "SaveEnergyNB — Total Home Energy Savings", amount: "$2,000", color: "bg-blue-500", who: "Provincial" },
     { step: 2, label: "Greener Homes Grant", amount: "CLOSED", color: "bg-gray-400", who: "Federal ⚠️" },
   ],
   PEI: [
-    { step: 1, label: "Island Prosperity Fund", amount: "$2,000", color: "bg-blue-500", who: "Provincial" },
+    { step: 1, label: "efficiencyPEI", amount: "$900", color: "bg-blue-500", who: "Provincial" },
     { step: 2, label: "Greener Homes Grant", amount: "CLOSED", color: "bg-gray-400", who: "Federal ⚠️" },
   ],
   NL: [
-    { step: 1, label: "NL Heat Pump Incentive", amount: "$2,000", color: "bg-blue-500", who: "Provincial" },
+    { step: 1, label: "takeCHARGE Oil to Electric", amount: "$9,000", color: "bg-blue-500", who: "Provincial" },
     { step: 2, label: "Greener Homes Grant", amount: "CLOSED", color: "bg-gray-400", who: "Federal ⚠️" },
   ],
   ON: [
-    { step: 1, label: "Enbridge HER+", amount: "$5,000", color: "bg-amber-500", who: "Utility" },
+    { step: 1, label: "Home Renovation Savings (HRS)", amount: "$7,500", color: "bg-amber-500", who: "Provincial" },
     { step: 2, label: "Greener Homes Grant", amount: "CLOSED", color: "bg-gray-400", who: "Federal ⚠️" },
   ],
 };
@@ -119,7 +119,7 @@ const PROVIDER_LABEL: Record<string, string> = {
   "ns-power": "NS Power",
   municipal: "Municipal",
   "nb-power": "NB Power",
-  "pei-fund": "Island Prosperity Fund",
+  "pei-fund": "efficiencyPEI",
   "nl-crown": "Government of NL",
   enbridge: "Enbridge Gas",
 };
@@ -281,8 +281,8 @@ function StackedBarChart() {
 
 function NSStackingChart() {
   const nsSteps = [
-    { name: "Step 1: ENS Rebate",          value: 3000, fill: "#3b82f6" },
-    { name: "Step 2: CleanHeat (income)",   value: 10000, fill: "#22c55e" },
+    { name: "OHPA: Federal advance",        value: 10000, fill: "#3b82f6" },
+    { name: "OHPA: NS top-up",              value: 5000, fill: "#22c55e" },
     { name: "Greener Homes (CLOSED ⚠️)",   value: 0, fill: "#9ca3af" },
   ];
   return (
@@ -303,7 +303,7 @@ function NSStackingChart() {
         </BarChart>
       </ResponsiveContainer>
       <p className="text-xs text-gray-400 mt-3">
-        *CleanHeat income bonus applies to oil-heated households below the program income threshold. Not stackable with all programs.
+        *OHPA up to $15,000 applies to oil-heated households replacing oil with a heat pump. Apply by July 31, 2026 — NS funding is fully committed, so new applicants go on a standby list.
       </p>
     </div>
   );
@@ -370,7 +370,7 @@ function ProvinceComparisonTable({ onSelectProvince }: { onSelectProvince: (p: P
       </div>
       <div className="px-6 py-3 bg-gray-50 border-t border-gray-100">
         <p className="text-xs text-gray-400">
-          *Income-qualified households in NS via CleanHeat + OHPA programs. Not automatic — application required.
+          *Up to $15,000 in NS via the OHPA program (oil homes). Not automatic — application required.
         </p>
       </div>
     </div>

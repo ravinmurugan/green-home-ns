@@ -13,7 +13,7 @@ const provinceData: Record<string, {
   sunHours: number;
   rebateNote: string;
 }> = {
-  NS:  { name: "Nova Scotia",       utility: "NS Power",         rate: 0.185,  sunHours: 1450, rebateNote: "Greener Homes CLOSED; CGHAP (low-med income) may apply — canada.ca/greener-homes" },
+  NS:  { name: "Nova Scotia",       utility: "NS Power",         rate: 0.191,  sunHours: 1450, rebateNote: "Greener Homes CLOSED; CGHAP (low-med income) may apply — canada.ca/greener-homes" },
   NB:  { name: "New Brunswick",     utility: "NB Power",         rate: 0.1539, sunHours: 1420, rebateNote: "Greener Homes CLOSED; CGHAP (low-med income) may apply — canada.ca/greener-homes" },
   PEI: { name: "Prince Edward Is.", utility: "Maritime Electric", rate: 0.172,  sunHours: 1480, rebateNote: "Greener Homes CLOSED; CGHAP (low-med income) may apply — canada.ca/greener-homes" },
   NL:  { name: "Newfoundland",      utility: "NL Power",         rate: 0.148,  sunHours: 1300, rebateNote: "Greener Homes CLOSED; CGHAP (low-med income) may apply — canada.ca/greener-homes" },
@@ -55,7 +55,7 @@ export default function PaybackCalculatorPage() {
   const [province, setProvince] = useState("NS");
   const [systemKw, setSystemKw] = useState(8);
   const [systemCost, setSystemCost] = useState(22000);
-  const [rebate, setRebate] = useState(5000);
+  const [rebate, setRebate] = useState(0); // No active federal/provincial solar grant — net metering only
 
   const prov = provinceData[province];
   const r = useMemo(() => calcResults(systemKw, systemCost, rebate, province), [systemKw, systemCost, rebate, province]);

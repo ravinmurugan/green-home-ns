@@ -18,7 +18,7 @@ const provinceData: Record<string, {
   avgBaseboardSpend: number;
   avgPropaneSpend: number;
 }> = {
-  NS:  { name: "Nova Scotia",       utility: "NS Power",         electricRate: 0.185, oilRate: 1.55, propaneRate: 1.20, avgOilSpend: 2800, avgBaseboardSpend: 2200, avgPropaneSpend: 2400 },
+  NS:  { name: "Nova Scotia",       utility: "NS Power",         electricRate: 0.191, oilRate: 1.55, propaneRate: 1.20, avgOilSpend: 2800, avgBaseboardSpend: 2200, avgPropaneSpend: 2400 },
   NB:  { name: "New Brunswick",     utility: "NB Power",         electricRate: 0.138, oilRate: 1.52, propaneRate: 1.15, avgOilSpend: 2600, avgBaseboardSpend: 1900, avgPropaneSpend: 2200 },
   PEI: { name: "Prince Edward Is.", utility: "Maritime Electric", electricRate: 0.172, oilRate: 1.58, propaneRate: 1.22, avgOilSpend: 2700, avgBaseboardSpend: 2100, avgPropaneSpend: 2300 },
   NL:  { name: "Newfoundland",      utility: "NL Power",         electricRate: 0.148, oilRate: 1.60, propaneRate: 1.25, avgOilSpend: 2900, avgBaseboardSpend: 2000, avgPropaneSpend: 2500 },

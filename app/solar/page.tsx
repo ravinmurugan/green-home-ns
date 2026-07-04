@@ -8,7 +8,7 @@ const solarFaqs = [
   {
     question: "How does net metering work in Nova Scotia?",
     answer:
-      "With NS Power net metering, your utility credits your bill at the full retail electricity rate (about $0.185/kWh) for every kWh your solar panels export to the grid. Credits roll over monthly and settle annually, and NS Power installs a bi-directional meter at no charge. Residential systems up to 100 kW are eligible.",
+      "With NS Power net metering, your utility credits your bill at the full retail electricity rate (about $0.191/kWh) for every kWh your solar panels export to the grid. Credits roll over monthly and settle annually, and NS Power installs a bi-directional meter at no charge. Residential systems up to 27 kW qualify under the Self-Generating Option; larger systems (27–100 kW) fall under the commercial net metering class.",
   },
   {
     question: "How much does solar cost in Atlantic Canada?",
@@ -23,7 +23,7 @@ const solarFaqs = [
   {
     question: "Is there a federal solar rebate available?",
     answer:
-      "The federal Canada Greener Homes Grant for solar PV closed to new applicants on February 12, 2024. No new applications are being accepted. Provincial net metering programs remain active. Check canada.ca for any replacement federal solar programs.",
+      "The federal Canada Greener Homes Grant for solar PV closed to new applicants in February 2024. No new applications are being accepted. Provincial net metering programs remain active. Check canada.ca for any replacement federal solar programs.",
   },
   {
     question: "Is Atlantic Canada sunny enough for solar?",
@@ -33,7 +33,7 @@ const solarFaqs = [
   {
     question: "What roof is best for solar panels in Nova Scotia?",
     answer:
-      "A south-facing roof at a 35–45° pitch performs best across all Atlantic provinces. Combined with provincial electricity rates of $0.138–$0.185/kWh, this makes solar economics strong throughout the region, with Nova Scotia and Ontario offering the best mix of rates and sun hours.",
+      "A south-facing roof at a 35–45° pitch performs best across all Atlantic provinces. Combined with provincial electricity rates of $0.148–$0.191/kWh, this makes solar economics strong throughout the region, with Nova Scotia and Ontario offering the best mix of rates and sun hours.",
   },
 ];
 
@@ -48,8 +48,8 @@ const netMeteringPrograms = [
     province: "NS",
     name: "Nova Scotia",
     utility: "NS Power",
-    rate: "$0.185/kWh",
-    maxSize: "100 kW",
+    rate: "$0.191/kWh",
+    maxSize: "27 kW (residential)",
     carryover: "Monthly, settled annually",
     interconnect: "4–6 weeks",
     highlight: true,
@@ -58,7 +58,7 @@ const netMeteringPrograms = [
     province: "NB",
     name: "New Brunswick",
     utility: "NB Power",
-    rate: "$0.138/kWh",
+    rate: "$0.154/kWh",
     maxSize: "100 kW",
     carryover: "Monthly, settled annually",
     interconnect: "6–8 weeks",
@@ -69,7 +69,7 @@ const netMeteringPrograms = [
     name: "Prince Edward Island",
     utility: "Maritime Electric",
     rate: "$0.172/kWh",
-    maxSize: "100 kW",
+    maxSize: "~30 kW (residential)",
     carryover: "Monthly, settled annually",
     interconnect: "4–6 weeks",
     highlight: false,
@@ -97,11 +97,11 @@ const netMeteringPrograms = [
 ];
 
 const paybackByProvince = [
-  { province: "NS", rate: 0.185, payback: "8–10 yrs", color: "bg-green-500", width: "90%" },
+  { province: "NS", rate: 0.191, payback: "8–10 yrs", color: "bg-green-500", width: "90%" },
   { province: "PEI", rate: 0.172, payback: "9–11 yrs", color: "bg-green-400", width: "80%" },
   { province: "ON", rate: 0.175, payback: "9–11 yrs", color: "bg-green-400", width: "80%" },
   { province: "NL", rate: 0.148, payback: "10–13 yrs", color: "bg-amber-400", width: "65%" },
-  { province: "NB", rate: 0.138, payback: "11–14 yrs", color: "bg-amber-300", width: "55%" },
+  { province: "NB", rate: 0.154, payback: "11–14 yrs", color: "bg-amber-300", width: "55%" },
 ];
 
 const sunHours = [
@@ -201,7 +201,7 @@ export default function SolarPage() {
             </div>
           ))}
         </div>
-        <p className="text-xs text-gray-500 mt-2">Rates as of 2026. NS has highest electricity rate = best solar economics in Atlantic Canada.</p>
+        <p className="text-xs text-gray-500 mt-2">Rates as of 2026. NS has highest electricity rate = best solar economics in Atlantic Canada. Note: New Brunswick is transitioning from 1:1 net metering to net billing in 2026 — existing 1:1 terms are grandfathered only if approved by Oct 31, 2026 (confirm at nbpower.com). Residential system caps: NS 27 kW, PEI ~30 kW/meter.</p>
       </section>
 
       {/* Payback by province visual */}
@@ -244,7 +244,7 @@ export default function SolarPage() {
         <ul className="space-y-2">
           {[
             "South-facing roof at 35–45° pitch performs best across all provinces",
-            "Provincial electricity rates ($0.138–$0.185/kWh) make solar economics strong everywhere",
+            "Provincial electricity rates ($0.148–$0.191/kWh) make solar economics strong everywhere",
             "NS and ON have the best combination of rates + sun hours",
           ].map((point) => (
             <li key={point} className="flex items-start gap-2.5 text-sm">

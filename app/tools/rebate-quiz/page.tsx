@@ -42,78 +42,82 @@ const provinceNames: Record<Province, string> = {
 
 // ─── Province-specific program logic ─────────────────────────────────────────
 
+// Verified against data/rebates/VERIFIED.md (2026-07-04 primary-source pass).
+// Do NOT introduce a figure or program name that contradicts that file.
 function calcPrograms(answers: Answers): Program[] {
   if (!answers.province) return [];
   const { province, heatSource, ownership, income, oilLitres } = answers;
   const programs: Program[] = [];
+  const oilQualified = heatSource === "oil" && oilLitres !== "under500";
 
   // ── Nova Scotia ────────────────────────────────────────────────────────────
   if (province === "NS") {
-    if (heatSource === "oil" && ownership === "own" && oilLitres !== "under500") {
-      let amount = 0, badge = "", note = "";
-      if (income === "under40")    { amount = 15000; badge = "Maximum benefit"; note = "Federal $10,000 + NS provincial match $5,000. Covers heat pump + panel upgrades."; }
-      else if (income === "40to75") { amount = 10000; badge = "High benefit";    note = "Federal OHPA $10,000. Apply for pre-approval before choosing equipment."; }
-      else if (income === "75to100"){ amount = 5000;  badge = "Partial benefit"; note = "Reduced federal grant based on income. Confirm at canada.ca/heat-pump-grant."; }
-      if (amount > 0) {
-        programs.push({ name: "Oil to Heat Pump Affordability (OHPA)", provider: "Federal + NS Government", amount, color: "border-green-500 bg-green-50", badge, note, applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2023/03/oil-to-heat-pump-affordability-program.html", applyLabel: "Apply at canada.ca" });
-      }
-    }
-    if (ownership === "own") {
-      programs.push({ name: "Efficiency NS Heat Pump Rebate", provider: "Efficiency Nova Scotia", amount: 3000, color: "border-blue-500 bg-blue-50", badge: "Available to all NS homeowners", note: "Requires ENS-approved installer + cold-climate unit (HSPF2 ≥ 7.5). Stackable with OHPA.", applyUrl: "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/", applyLabel: "Apply at efficiencyns.ca" });
+    if (oilQualified && ownership === "own") {
+      programs.push({ name: "Oil to Heat Pump Affordability (OHPA)", provider: "Federal + Nova Scotia (via Efficiency NS)", amount: 15000, color: "border-green-500 bg-green-50", badge: "Oil homes — apply by Jul 31 2026", note: "Up to $15,000 = up to $10,000 federal + up to $5,000 NS top-up, for replacing oil with a heat pump as primary heat. NS funding is fully committed — new applicants go on a standby list. NS homeowners apply through Efficiency NS (not canada.ca).", applyUrl: "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/", applyLabel: "Apply at efficiencyns.ca" });
+    } else if (ownership === "own") {
+      programs.push({ name: "Home Energy Assessment (HEA) Rebate", provider: "Efficiency Nova Scotia", amount: 5000, color: "border-blue-500 bg-blue-50", badge: "Not on oil — mainstream path", note: "After a Home Energy Assessment, up to $5,000 toward a qualifying cold-climate heat pump plus insulation/air-sealing. Requires an RACM-certified installer.", applyUrl: "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/", applyLabel: "Apply at efficiencyns.ca" });
     }
     if (ownership === "own" && (income === "under40" || income === "40to75")) {
-      programs.push({ name: "Moderate Income Rebate (MIR)", provider: "Efficiency Nova Scotia", amount: 15000, color: "border-purple-500 bg-purple-50", badge: income === "under40" ? "Likely eligible" : "May be eligible", note: "Income threshold varies. Can cover heat pump, insulation, windows. Check eligibility at efficiencyns.ca.", applyUrl: "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/", applyLabel: "Check eligibility at efficiencyns.ca" });
+      programs.push({ name: "Moderate Income Rebate", provider: "Efficiency Nova Scotia", amount: 5000, color: "border-purple-500 bg-purple-50", badge: income === "under40" ? "Likely eligible" : "May be eligible", note: "Up to $5,000 for moderate-income households (threshold varies by household size). Stacks with the HEA rebate for up to $10,000 combined.", applyUrl: "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/", applyLabel: "Check eligibility at efficiencyns.ca" });
     }
-    if (ownership === "rent" || income === "under40") {
-      programs.push({ name: "Heating Assistance Rebate Program", provider: "Nova Scotia Government", amount: 1000, color: "border-amber-500 bg-amber-50", badge: "For low-income households", note: "Annual rebate on heating costs. Renters: ask landlord — heat pump retrofits may qualify separately.", applyUrl: "https://novascotia.ca/heating-assistance", applyLabel: "Apply at novascotia.ca" });
+    if (income === "under40") {
+      programs.push({ name: "HomeWarming (Income-Qualified)", provider: "EfficiencyOne + Clean Foundation", amount: 0, color: "border-emerald-500 bg-emerald-50", badge: "Free upgrades", note: "Free, no-cost upgrades — heat pump, insulation, draft-proofing — for lower-income NS homeowners. No rebate cap because work is done at no charge.", applyUrl: "https://www.efficiencyns.ca/programs-rebates/homewarming", applyLabel: "Apply at efficiencyns.ca" });
     }
     if (ownership === "own") {
-      programs.push({ name: "Canada Greener Homes Grant — CLOSED", provider: "Government of Canada", amount: 0, color: "border-gray-300 bg-gray-50", badge: "⚠️ Closed Feb 2024", note: "This program is no longer accepting applications. Check canada.ca for any replacement federal heat pump programs.", applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html", applyLabel: "Check canada.ca for updates" });
+      programs.push({ name: "Canada Greener Homes Grant — CLOSED", provider: "Government of Canada", amount: 0, color: "border-gray-300 bg-gray-50", badge: "⚠️ Closed Feb 2024", note: "The grant closed to new applicants in February 2024. Its replacement, the Canada Greener Homes Affordability Program, is now live in NS as no-cost direct-install upgrades for income-qualified households (via Efficiency NS).", applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html", applyLabel: "Check canada.ca for updates" });
     }
   }
 
   // ── New Brunswick ──────────────────────────────────────────────────────────
   if (province === "NB") {
     if (ownership === "own") {
-      programs.push({ name: "NB Power Smart Saver Heat Pump Rebate", provider: "NB Power", amount: 2000, color: "border-blue-500 bg-blue-50", badge: "NB Power customers", note: "Register at nbpower.com BEFORE installation. Must use NB Power participating installer.", applyUrl: "https://www.nbpower.com/en/save-energy/residential/smart-saver/", applyLabel: "Register at nbpower.com" });
-      programs.push({ name: "Canada Greener Homes Grant — CLOSED", provider: "Government of Canada", amount: 0, color: "border-gray-300 bg-gray-50", badge: "⚠️ Closed Feb 2024", note: "This program is no longer accepting applications. Check canada.ca for replacement federal programs.", applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html", applyLabel: "Check canada.ca for updates" });
+      programs.push({ name: "SaveEnergyNB — Total Home Energy Savings", provider: "SaveEnergyNB (NB Power)", amount: 2000, color: "border-blue-500 bg-blue-50", badge: "NB homeowners", note: "Up to $1,500 for a ducted air-source heat pump, $400 per ductless mini-split head, up to $2,000 for geothermal. Register with a SaveEnergyNB contractor before installation.", applyUrl: "https://www.saveenergynb.ca/for-home/", applyLabel: "Register at saveenergynb.ca" });
     }
-    if (ownership === "rent" || income === "under40") {
-      programs.push({ name: "NB Power Low Income Program", provider: "NB Power", amount: 1500, color: "border-amber-500 bg-amber-50", badge: "Low-income households", note: "Qualifying households may receive enhanced support. Contact NB Power directly.", applyUrl: "https://www.nbpower.com/en/save-energy/residential/", applyLabel: "Check at nbpower.com" });
+    if (income === "under40") {
+      programs.push({ name: "Enhanced Energy Savings (Free)", provider: "SaveEnergyNB (NB Power)", amount: 0, color: "border-amber-500 bg-amber-50", badge: "Free — income ≤ $70k", note: "Households with income of $70,000 and under receive free upgrades, including a mini-split heat pump.", applyUrl: "https://www.saveenergynb.ca/for-home/enhanced-energy-savings-program/", applyLabel: "Check at saveenergynb.ca" });
     }
   }
 
   // ── Prince Edward Island ───────────────────────────────────────────────────
   if (province === "PEI") {
     if (ownership === "own") {
-      programs.push({ name: "Island Prosperity Fund — Heat Pump Rebate", provider: "Province of PEI", amount: 2000, color: "border-blue-500 bg-blue-50", badge: "PEI homeowners", note: "Apply at princeedwardisland.ca before installation. Requires certified installer.", applyUrl: "https://www.princeedwardisland.ca/en/topic/energy-efficiency", applyLabel: "Apply at princeedwardisland.ca" });
-      programs.push({ name: "Canada Greener Homes Grant — CLOSED", provider: "Government of Canada", amount: 0, color: "border-gray-300 bg-gray-50", badge: "⚠️ Closed Feb 2024", note: "This program is no longer accepting applications. Check canada.ca for replacement federal programs.", applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html", applyLabel: "Check canada.ca for updates" });
-    }
-    if (income === "under40") {
-      programs.push({ name: "PEI Energy Efficiency Assistance", provider: "Province of PEI", amount: 1000, color: "border-amber-500 bg-amber-50", badge: "Low-income households", note: "Additional support for qualifying households. Contact Office of Energy Efficiency.", applyUrl: "https://www.princeedwardisland.ca/en/topic/energy-efficiency", applyLabel: "Check at princeedwardisland.ca" });
+      programs.push({ name: "efficiencyPEI — Point-of-Sale Heat Pump Rebate", provider: "efficiencyPEI", amount: 900, color: "border-blue-500 bg-blue-50", badge: "Instant point-of-sale", note: "$900 per ductless mini-split, applied instantly at purchase. Central-ducted systems qualify for a higher rebate — confirm the current amount at princeedwardisland.ca. The free full-conversion streams are indefinitely suspended (budget cuts, Apr 2026).", applyUrl: "https://www.princeedwardisland.ca/en/topic/rebates-and-programs", applyLabel: "Details at princeedwardisland.ca" });
     }
   }
 
   // ── Newfoundland ───────────────────────────────────────────────────────────
   if (province === "NL") {
     if (ownership === "own") {
-      programs.push({ name: "NL Heat Pump Incentive Program", provider: "Newfoundland Power / NL Hydro", amount: 2000, color: "border-blue-500 bg-blue-50", badge: "NL homeowners", note: "Register with Newfoundland Power or NL Hydro before installation. Cold-climate unit required.", applyUrl: "https://www.newfoundlandpower.com/residential/rebates-and-programs", applyLabel: "Register at newfoundlandpower.com" });
-      programs.push({ name: "Canada Greener Homes Grant — CLOSED", provider: "Government of Canada", amount: 0, color: "border-gray-300 bg-gray-50", badge: "⚠️ Closed Feb 2024", note: "This program is no longer accepting applications. Check canada.ca for replacement federal programs.", applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html", applyLabel: "Check canada.ca for updates" });
+      programs.push({ name: "takeCHARGE Oil to Electric Incentive", provider: "Newfoundland Power + NL Hydro", amount: 9000, color: "border-blue-500 bg-blue-50", badge: "up to $22,000 income-qualified", note: "General stream up to $9,000; income-qualified households up to $22,000. For replacing a whole-home oil (≥500 L/yr) or propane (≥1,000 L/yr) system. Covers equipment, install, panel upgrade, and oil-tank removal.", applyUrl: "https://takechargenl.ca/oiltoelectric/", applyLabel: "Apply at takechargenl.ca" });
     }
   }
 
   // ── Ontario ────────────────────────────────────────────────────────────────
   if (province === "ON") {
     if (ownership === "own") {
-      programs.push({ name: "Enbridge Home Efficiency Rebate Plus (HER+)", provider: "Enbridge Gas", amount: 5000, color: "border-blue-500 bg-blue-50", badge: "Enbridge Gas customers", note: "For Enbridge Gas customers. Apply through Enbridge portal before installation. Check for local utility programs if not Enbridge.", applyUrl: "https://www.enbridgegas.com/residential/accountservices/homeefficiencyrebate", applyLabel: "Apply at enbridgegas.com" });
-      programs.push({ name: "Canada Greener Homes Grant — CLOSED", provider: "Government of Canada", amount: 0, color: "border-gray-300 bg-gray-50", badge: "⚠️ Closed Feb 2024", note: "This program is no longer accepting applications. Check canada.ca for replacement federal programs.", applyUrl: "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html", applyLabel: "Check canada.ca for updates" });
+      programs.push({ name: "Home Renovation Savings (HRS)", provider: "Enbridge Gas + Save on Energy", amount: 7500, color: "border-blue-500 bg-blue-50", badge: "up to $12,000 geothermal", note: "Up to $7,500 for a cold-climate air-source heat pump / up to $12,000 for geothermal (electric, oil, propane or wood homes; gas homes $2,000/$3,000). Runs through 2027. The earlier Enbridge HER+ closed after Dec 31 2025.", applyUrl: "https://www.homerenovationsavings.ca/", applyLabel: "Apply at homerenovationsavings.ca" });
     }
     if (income === "under40" || income === "40to75") {
-      programs.push({ name: "Ontario Affordability / LEAP Program", provider: "Ontario Energy Board", amount: 1000, color: "border-amber-500 bg-amber-50", badge: "Low-income households", note: "LEAP (Low-income Energy Assistance Program) helps with energy costs. Contact your local utility for referral.", applyUrl: "https://www.oeb.ca/consumer-protection-and-privacy/getting-help-your-energy-bills/low-income-energy-assistance-program", applyLabel: "Check at oeb.ca" });
+      programs.push({ name: "Ontario LEAP (Bill Assistance)", provider: "Ontario Energy Board", amount: 0, color: "border-amber-500 bg-amber-50", badge: "Low-income energy bills", note: "LEAP (Low-income Energy Assistance Program) helps with energy bills — not a heat-pump rebate, but worth checking. Contact your local utility for referral.", applyUrl: "https://www.oeb.ca/consumer-protection-and-privacy/getting-help-your-energy-bills/low-income-energy-assistance-program", applyLabel: "Check at oeb.ca" });
     }
   }
 
   return programs;
+}
+
+// Verified headline maximums per province (VERIFIED.md). Not a sum of stacking
+// programs — the single best figure a homeowner can realistically claim.
+function getHeadline(answers: Answers): string {
+  const { province, heatSource, ownership, oilLitres } = answers;
+  if (province === "NS") {
+    if (heatSource === "oil" && ownership === "own" && oilLitres !== "under500") return "up to $15,000";
+    return "up to $10,000";
+  }
+  if (province === "NB") return "up to $2,000";
+  if (province === "PEI") return "up to $900";
+  if (province === "NL") return "$9,000–$22,000";
+  if (province === "ON") return "$7,500–$12,000";
+  return "";
 }
 
 // ─── Province-specific application roadmaps ──────────────────────────────────
@@ -126,74 +130,70 @@ function getApplicationRoadmap(answers: Answers): RoadmapStep[] {
   if (province === "NS") {
     if (isOilNS && incomeQualified) {
       return [
-        { label: "Verify OHPA is still active at canada.ca", detail: "Federal programs change. Confirm the Oil to Heat Pump Affordability program is accepting applications at canada.ca before taking any action.", critical: true },
-        { label: "Apply for OHPA pre-approval FIRST", detail: "Submit your OHPA application and receive pre-approval BEFORE hiring any installer or purchasing equipment. No retroactive approval.", critical: true },
-        { label: "Get 3 quotes from ENS-approved installers only", detail: "Only Efficiency NS approved contractors qualify you for the ENS rebate ($3,000). Find rated installers in our directory.", critical: true },
-        { label: "Select a cold-climate unit (HSPF2 ≥ 7.5)", detail: "Required for all NS rebate programs. Ask for the AHRI certificate and confirm HSPF2 rating in writing before signing." },
+        { label: "Apply to OHPA through Efficiency NS FIRST", detail: "NS homeowners apply through Efficiency NS (efficiencyns.ca), not canada.ca. Get pre-approval BEFORE hiring an installer or buying equipment — no retroactive approval. Note: NS funding is fully committed, so you may be placed on a standby list.", critical: true },
+        { label: "Confirm the Jul 31 2026 deadline", detail: "The OHPA application deadline is July 31, 2026. Apply as early as possible given the standby list.", critical: true },
+        { label: "Get 3 quotes from RACM-certified installers", detail: "Use a certified Refrigeration & Air Conditioning Mechanic (RACM). Find rated installers in our directory.", critical: true },
+        { label: "Select a cold-climate unit (HSPF2 Region V ≥ 6.6, SEER2 ≥ 15.2)", detail: "Required for the OHPA tier. Ask for the AHRI certificate and confirm ratings in writing before signing." },
         { label: "Installation + electrical upgrade if needed", detail: "Typical install: 1–3 days. Panel upgrade may add 1–2 days. Installer pulls all permits." },
-        { label: "Installer submits ENS rebate on your behalf", detail: "Efficiency NS rebate (up to $3,000) is submitted by your installer post-installation. You don't apply separately." },
-        { label: "Submit your OHPA federal claim at canada.ca", detail: "Submit with proof of installation and installer receipts. Federal rebate arrives by cheque in 6–12 weeks." },
-        { label: "Check canada.ca for any additional active federal programs", detail: "Federal landscape changes frequently. The Greener Homes Grant closed Feb 2024 — verify whether any replacement program is now active." },
-        { label: "Wait for rebates", detail: "ENS: 4–8 weeks. Federal OHPA: 6–12 weeks by cheque." },
+        { label: "Efficiency NS processes your OHPA payment", detail: "OHPA provides an upfront advance payment of up to $15,000. Efficiency NS administers the NS+federal co-delivery." },
+        { label: "Check for the Moderate Income Rebate", detail: "Moderate-income households may add up to $5,000 (Moderate Income Rebate) or qualify for free HomeWarming upgrades." },
+        { label: "Wait for confirmation", detail: "Efficiency NS confirms your advance/rebate; timing varies by program load." },
       ];
     }
     if (ownership === "own") {
       return [
-        { label: "Get quotes from ENS-approved installers only", detail: "Only ENS-approved contractors qualify you for the provincial rebate. Non-approved installer = lose $3,000.", critical: true },
-        { label: "Select a cold-climate unit (HSPF2 ≥ 7.5)", detail: "Required for the ENS rebate. Confirm HSPF2 rating in your quote in writing before signing." },
+        { label: "Book a Home Energy Assessment (HEA)", detail: "Book through efficiencyns.ca. The HEA is required for the up-to-$5,000 rebate pathway for homeowners not on oil.", critical: true },
+        { label: "Get quotes from RACM-certified installers", detail: "Use a certified Refrigeration & Air Conditioning Mechanic. Confirm cold-climate spec (HSPF2 Region V ≥ 6.6) in writing before signing." },
         { label: "Installation day (1–3 days)", detail: "Installer pulls electrical permits. Mini-splits typically 1 day; central ducted 2–3 days." },
-        { label: "ENS rebate submitted by your installer", detail: "Up to $3,000 submitted automatically by your installer post-install. You don't apply separately." },
-        { label: "Check canada.ca for any active federal heat pump programs", detail: "The Greener Homes Grant closed Feb 2024. Verify whether any federal replacement program is accepting applications." },
-        { label: "Wait for ENS rebate", detail: "Efficiency NS rebate: 4–8 weeks by direct deposit or cheque." },
+        { label: "Efficiency NS processes your HEA rebate", detail: "Up to $5,000 toward a qualifying cold-climate heat pump. Moderate-income households can add up to $5,000 (Moderate Income Rebate)." },
+        { label: "Check canada.ca for any active federal heat pump programs", detail: "The Greener Homes Grant closed Feb 2024. Its replacement (CGHAP) is income-qualified free upgrades via Efficiency NS." },
+        { label: "Wait for rebate", detail: "Efficiency NS rebate: timing varies by program load." },
       ];
     }
   }
 
   if (province === "NB") {
     return [
-      { label: "Register with NB Power Smart Saver BEFORE any work", detail: "Go to nbpower.com/smartsaver and register before hiring a contractor. Retroactive claims are NOT accepted.", critical: true },
-      { label: "Get quotes from NB Power participating installers only", detail: "Only installers listed in the NB Power program qualify for the Smart Saver rebate. Confirm before signing.", critical: true },
-      { label: "Select a cold-climate heat pump (HSPF2 ≥ 7.5)", detail: "Required for maximum rebate eligibility. Confirm rating in your quote in writing." },
+      { label: "Register with a SaveEnergyNB contractor BEFORE any work", detail: "Register through saveenergynb.ca before hiring — retroactive claims are NOT accepted. Income ≤ $70k? Ask about free upgrades under Enhanced Energy Savings.", critical: true },
+      { label: "Get quotes from SaveEnergyNB registered contractors only", detail: "Only registered contractors qualify you for the Total Home Energy Savings rebate. Confirm before signing.", critical: true },
+      { label: "Select a cold-climate heat pump", detail: "Required for full rebate eligibility. Confirm the rating in your quote in writing." },
       { label: "Installation (1–3 days)", detail: "Your installer pulls all required permits. NB requires electrical inspection post-install." },
-      { label: "NB Power rebate submitted through installer or portal", detail: "Up to $2,000. Your installer may handle this or you submit at nbpower.com/smartsaver." },
-      { label: "Check canada.ca for any active federal programs", detail: "The Greener Homes Grant closed Feb 2024. Verify whether any federal replacement is now accepting applications." },
-      { label: "Wait for rebate", detail: "NB Power Smart Saver: 4–8 weeks." },
+      { label: "SaveEnergyNB rebate submitted through your contractor", detail: "Up to $1,500 ducted air-source / $400 per mini-split head / up to $2,000 geothermal." },
+      { label: "Note: federal OHPA top-up is closed", detail: "The federal OHPA oil-conversion top-up closed to new NB registrations Jun 30 2026 — only already-enrolled participants continue." },
+      { label: "Wait for rebate", detail: "SaveEnergyNB: typically a few weeks after inspection." },
     ];
   }
 
   if (province === "PEI") {
     return [
-      { label: "Apply to Island Prosperity Fund BEFORE installation", detail: "Visit princeedwardisland.ca/energy and submit your application before any work begins. Retroactive not accepted.", critical: true },
-      { label: "Get quotes from certified PEI installers only", detail: "Ask each installer to confirm they are approved under the Island Prosperity Fund program.", critical: true },
-      { label: "Select approved cold-climate equipment", detail: "Confirm equipment is on the approved product list for the Island Prosperity Fund before signing." },
+      { label: "Confirm efficiencyPEI point-of-sale rebate", detail: "The $900/mini-split rebate is applied instantly at purchase through a participating retailer/installer — no pre-application needed. Central-ducted is higher; confirm at princeedwardisland.ca.", critical: true },
+      { label: "Get quotes from participating PEI installers", detail: "Ask each installer to confirm they apply the efficiencyPEI point-of-sale rebate.", critical: true },
+      { label: "Note: free full-conversion streams are suspended", detail: "The free Net Zero / OHPA-linked conversion streams are indefinitely suspended (budget cuts, Apr 2026). Only the paid point-of-sale rebate is open." },
+      { label: "Select an eligible cold-climate unit", detail: "Confirm the model qualifies for the point-of-sale rebate before purchase." },
       { label: "Installation (1–3 days)", detail: "Installer pulls permits. Maritime Electric may require notification for electrical changes." },
-      { label: "Submit Island Prosperity Fund claim", detail: "Through princeedwardisland.ca/energy. Installer may assist with paperwork." },
-      { label: "Check canada.ca for any active federal programs", detail: "The Greener Homes Grant closed Feb 2024. Verify whether any federal replacement is now active." },
-      { label: "Wait for provincial rebate", detail: "Island Prosperity Fund: 6–10 weeks." },
+      { label: "Rebate applied at purchase", detail: "The point-of-sale rebate is deducted upfront — no waiting for a cheque." },
     ];
   }
 
   if (province === "NL") {
     return [
-      { label: "Register for NL Heat Pump Incentive BEFORE installation", detail: "Register at newfoundlandpower.com or nlhydro.com depending on your utility. Must be pre-approved.", critical: true },
-      { label: "Get quotes from certified NL installers only", detail: "Confirm the installer is registered under the provincial incentive program before signing any quote.", critical: true },
-      { label: "Select a cold-climate heat pump (HSPF2 ≥ 7.5)", detail: "Required for the NL incentive program. Get the HSPF2 rating in writing from your installer." },
-      { label: "Installation (1–3 days)", detail: "Installer handles permits and any utility notification requirements." },
-      { label: "Submit NL incentive through your utility portal", detail: "Newfoundland Power or NL Hydro — through their online rebate portal with proof of install." },
-      { label: "Check canada.ca for any active federal programs", detail: "The Greener Homes Grant closed Feb 2024. Verify whether any federal replacement is now accepting applications." },
-      { label: "Wait for rebate", detail: "NL utility incentive: 6–10 weeks." },
+      { label: "Register for takeCHARGE Oil to Electric BEFORE installation", detail: "Register at takechargenl.ca (delivered by Newfoundland Power + NL Hydro). Must be pre-approved. Qualifies homes replacing oil (≥500 L/yr) or propane (≥1,000 L/yr).", critical: true },
+      { label: "Get quotes from participating NL contractors only", detail: "Confirm the installer participates in the takeCHARGE program before signing any quote.", critical: true },
+      { label: "Select a cold-climate heat pump", detail: "Cold-climate rated unit required for NL winters. Get the rating in writing from your installer." },
+      { label: "Installation (1–3 days)", detail: "Installer handles permits and utility notification. Program can cover panel upgrade and oil-tank removal." },
+      { label: "Submit your takeCHARGE claim", detail: "General stream up to $9,000; income-qualified up to $22,000. Processed via the program portal." },
+      { label: "Wait for rebate", detail: "takeCHARGE: applications typically processed in 6–8 weeks." },
     ];
   }
 
   if (province === "ON") {
     return [
-      { label: "Apply to Enbridge HER+ portal BEFORE installation", detail: "If you're an Enbridge Gas customer, apply at enbridgegas.com/her BEFORE any work. Retroactive not accepted.", critical: true },
-      { label: "Get quotes from Enbridge-approved installers only", detail: "Enbridge HER+ requires approved contractors. Check the Enbridge installer list before signing any quote.", critical: true },
-      { label: "Select a cold-climate heat pump (HSPF2 ≥ 7.5)", detail: "Required for Enbridge HER+. Confirm HSPF2 rating in writing before signing." },
+      { label: "Apply to Home Renovation Savings (HRS) BEFORE installation", detail: "Apply at homerenovationsavings.ca before any work — retroactive not accepted. (The earlier Enbridge HER+ closed after Dec 31 2025.)", critical: true },
+      { label: "Get quotes from participating HRS contractors only", detail: "HRS requires participating contractors. Confirm status before signing any quote.", critical: true },
+      { label: "Select a cold-climate heat pump", detail: "Air-source cold-climate (up to $7,500) or geothermal (up to $12,000). Confirm the rating in writing before signing." },
       { label: "Installation (1–3 days)", detail: "Installer handles all permits. ESA electrical inspection required post-install in Ontario." },
-      { label: "Submit Enbridge HER+ claim", detail: "Through the Enbridge portal with proof of installation. Processed in 4–8 weeks." },
-      { label: "Check canada.ca for any active federal programs", detail: "The Greener Homes Grant closed Feb 2024. Verify whether any federal replacement is now accepting applications." },
-      { label: "Wait for rebate", detail: "Enbridge HER+: 4–8 weeks. Any federal program: timing varies — check at canada.ca." },
+      { label: "Submit your HRS claim", detail: "Through the HRS portal with proof of installation. Program runs through 2027." },
+      { label: "Wait for rebate", detail: "HRS: a few weeks after claim approval." },
     ];
   }
 
@@ -233,7 +233,7 @@ export default function RebateQuizPage() {
 
   const programs = step === "result" ? calcPrograms(answers) : [];
   const roadmap = step === "result" ? getApplicationRoadmap(answers) : [];
-  const totalMax = programs.reduce((sum, p) => sum + p.amount, 0);
+  const headline = step === "result" ? getHeadline(answers) : "";
 
   return (
     <main className="max-w-2xl mx-auto px-4 py-12">
@@ -272,7 +272,7 @@ export default function RebateQuizPage() {
             <p className="text-sm text-gray-600 mb-6">Rebate programs and amounts vary significantly by province.</p>
             <div className="grid grid-cols-1 gap-3">
               {(["NS", "NB", "PEI", "NL", "ON"] as Province[]).map((prov) => {
-                const maxRebates: Record<Province, string> = { NS: "Up to $13,000", NB: "Up to $7,000", PEI: "Up to $7,000", NL: "Up to $7,000", ON: "Up to $10,000" };
+                const maxRebates: Record<Province, string> = { NS: "Up to $15,000", NB: "Up to $2,000", PEI: "Up to $900", NL: "$9,000–$22,000", ON: "$7,500–$12,000" };
                 return (
                   <button
                     key={prov}
@@ -399,29 +399,11 @@ export default function RebateQuizPage() {
               </div>
             ) : (
               <>
-                {/* Total banner */}
+                {/* Headline banner — verified single-best figure, not a sum */}
                 <div className="bg-green-600 text-white rounded-xl p-5 mb-6 text-center">
                   <div className="text-xs font-semibold text-green-200 uppercase tracking-wide mb-1">{answers.province && provinceNames[answers.province]} — Your Estimated Maximum Rebate</div>
-                  <div className="text-5xl font-bold">${totalMax.toLocaleString()}</div>
-                  <div className="text-sm text-green-100 mt-1">across {programs.length} program{programs.length > 1 ? "s" : ""}</div>
-                </div>
-
-                {/* Rebate breakdown bars */}
-                <div className="mb-6">
-                  <div className="text-sm font-semibold text-gray-700 mb-3">Rebate breakdown</div>
-                  <div className="space-y-2">
-                    {programs.map((p) => (
-                      <div key={p.name}>
-                        <div className="flex justify-between text-sm mb-1">
-                          <span className="text-gray-700 font-medium truncate pr-2">{p.name}</span>
-                          <span className="font-bold text-green-700 shrink-0">${p.amount.toLocaleString()}</span>
-                        </div>
-                        <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                          <div className="h-full bg-green-500 rounded-full" style={{ width: `${Math.round((p.amount / totalMax) * 100)}%` }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <div className="text-5xl font-bold">{headline}</div>
+                  <div className="text-sm text-green-100 mt-1">across {programs.length} program{programs.length > 1 ? "s" : ""} — amounts don&apos;t all stack; see each below</div>
                 </div>
 
                 {/* Application Roadmap — primary new section */}

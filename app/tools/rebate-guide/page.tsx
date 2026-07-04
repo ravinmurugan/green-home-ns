@@ -22,7 +22,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
       return [
         {
           title: "Check OHPA eligibility FIRST",
-          desc: "Visit canada.ca/heat-pump-grant and complete the eligibility check. Do NOT skip this step — choosing equipment before program approval is the #1 mistake that costs NS homeowners their rebate.",
+          desc: "NS homeowners apply through Efficiency NS (efficiencyns.ca), not canada.ca. Complete the OHPA eligibility check there. Do NOT skip this step — choosing equipment before program approval is the #1 mistake that costs NS homeowners their rebate.",
           warning: "Do not contact installers or select equipment yet.",
           duration: "15 min online",
           critical: true,
@@ -45,7 +45,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
         },
         {
           title: "Verify equipment is on the AHRI list",
-          desc: "The heat pump model must appear on the AHRI Certified directory AND meet the minimum HSPF2 rating (≥ 7.5 for cold-climate units). Confirm with your installer before signing.",
+          desc: "The heat pump model must appear on the AHRI Certified directory AND meet the minimum HSPF2 rating (Region V ≥ 6.6, SEER2 ≥ 15.2 for cold-climate units). Confirm with your installer before signing.",
           warning: "Wrong equipment = lost rebate. Verify AHRI eligibility before signing any contract.",
           critical: true,
         },
@@ -62,8 +62,8 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
         },
         {
           title: "Submit completion documents",
-          desc: "Gather: installer invoice, AHRI certificate, pre and post EnerGuide reports, oil receipts, and income documentation. Submit through the OHPA portal. Federal rebate arrives by cheque in 6–12 weeks.",
-          duration: "6–12 weeks for payment",
+          desc: "Gather: installer invoice, AHRI certificate, pre and post EnerGuide reports, oil receipts, and income documentation. Submit through Efficiency NS. OHPA provides an upfront advance payment of up to $15,000 (up to $10,000 federal + up to $5,000 NS top-up).",
+          duration: "Processed by Efficiency NS",
         },
       ];
     }
@@ -72,7 +72,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
       return [
         {
           title: "Apply to Efficiency NS Home Energy Assessment (HEA) program",
-          desc: "Contact Efficiency NS (1-877-999-6035) to apply for the standard HEA rebate pathway. At market income, OHPA may not apply but the ENS rebate (up to $3,000) is still available.",
+          desc: "Contact Efficiency NS (1-877-999-6035) to apply for the standard HEA rebate pathway. At market income, OHPA may not apply but the Home Energy Assessment (HEA) rebate (up to $5,000) is still available.",
           duration: "15 min",
         },
         {
@@ -83,7 +83,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
         },
         {
           title: "Get 3 quotes from ENS-approved installers",
-          desc: "Use the Efficiency NS approved installer list. Request quotes with exact model numbers. Cold-climate units only (HSPF2 ≥ 7.5).",
+          desc: "Use the Efficiency NS approved installer list. Request quotes with exact model numbers. Cold-climate units only (HSPF2 Region V ≥ 6.6).",
           duration: "1–2 weeks",
         },
         {
@@ -115,7 +115,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
     return [
       {
         title: "Apply through Efficiency NS directly",
-        desc: "Contact Efficiency NS (1-877-999-6035) or visit efficiencyns.ca to start the HEA rebate application. Non-oil households are not eligible for OHPA but can access the standard ENS rebate (up to $3,000).",
+        desc: "Contact Efficiency NS (1-877-999-6035) or visit efficiencyns.ca to start the HEA rebate application. Non-oil households are not eligible for OHPA but can access the Home Energy Assessment (HEA) rebate (up to $5,000).",
         duration: "15 min",
       },
       {
@@ -131,7 +131,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
       },
       {
         title: "Confirm AHRI eligibility of chosen equipment",
-        desc: "The selected heat pump must be AHRI certified and meet HSPF2 ≥ 7.5. Verify with your installer before signing.",
+        desc: "The selected heat pump must be AHRI certified and meet HSPF2 Region V ≥ 6.6. Verify with your installer before signing.",
         warning: "Non-compliant equipment disqualifies your rebate.",
         critical: true,
       },
@@ -154,195 +154,165 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
     ];
   }
 
-  // NB — NB Power Smart Saver
+  // NB — SaveEnergyNB (Total Home Energy Savings)
   if (province === "NB") {
     return [
       {
-        title: "Register with NB Power Smart Saver BEFORE installation",
-        desc: "Visit nbpower.com/smart-saver or call NB Power (1-800-663-6272) to register your home BEFORE any work begins. Installing before registration disqualifies your rebate entirely.",
-        warning: "Installation before NB Power registration = no rebate. This is the #1 mistake NB homeowners make.",
+        title: "Register with SaveEnergyNB BEFORE installation",
+        desc: "Visit saveenergynb.ca to register through the Total Home Energy Savings program before any work begins. Installing before registration disqualifies your rebate. Income $70k and under? Ask about free upgrades under Enhanced Energy Savings.",
+        warning: "Installation before SaveEnergyNB registration = no rebate. This is the #1 mistake NB homeowners make.",
         duration: "15–30 min online",
         critical: true,
       },
       {
-        title: "Book pre-install EnerGuide assessment",
-        desc: "Required for the federal Greener Homes Grant ($5,000). Book an NRCan-registered energy advisor before installation. Covered up to $600 by the federal program.",
+        title: "Book your energy assessment",
+        desc: "SaveEnergyNB's Total Home Energy Savings program includes a home energy assessment. Book through saveenergynb.ca before installation.",
         duration: "1–2 weeks to book",
         critical: true,
       },
       {
-        title: "Get 3 quotes from NB Power approved contractors",
-        desc: "Only NB Power approved heat pump contractors qualify your install for the Smart Saver rebate (up to $2,000). Confirm contractor status before signing.",
+        title: "Get 3 quotes from SaveEnergyNB registered contractors",
+        desc: "Only registered contractors qualify your install for the rebate: up to $1,500 for a ducted air-source heat pump, $400 per ductless mini-split head, or up to $2,000 for geothermal. Confirm contractor status before signing.",
         duration: "1–2 weeks",
       },
       {
         title: "Verify cold-climate equipment eligibility",
-        desc: "Unit must meet NB Power's minimum HSPF2 requirements. Ask your installer to confirm the specific model qualifies before signing the contract.",
-        warning: "Standard heat pumps (not cold-climate rated) may not qualify for the full NB Power rebate.",
+        desc: "Unit must meet the program's minimum efficiency requirements. Ask your installer to confirm the specific model qualifies before signing the contract.",
+        warning: "Standard heat pumps (not cold-climate rated) may not qualify for the full rebate.",
         critical: true,
       },
       {
         title: "Installation",
-        desc: "Installer pulls permits. Mini-split: 1 day. Central ducted: 2–3 days. Confirm installer submits the NB Power rebate application post-install.",
+        desc: "Installer pulls permits. Mini-split: 1 day. Central ducted: 2–3 days. Confirm your contractor submits the SaveEnergyNB rebate application.",
         duration: "1–3 days",
       },
       {
-        title: "Post-install EnerGuide assessment",
-        desc: "Book the post-installation assessment with the same NRCan advisor. Required to claim the federal $5,000 Greener Homes Grant.",
-        duration: "Within 180 days of pre-assessment",
-        critical: true,
+        title: "Note: the federal OHPA top-up is closed",
+        desc: "The federal OHPA oil-conversion top-up (which advanced up to $15,000 for higher-income oil households) closed to new NB registrations on June 30, 2026. Only already-enrolled participants continue. There is no active federal grant to add on top.",
       },
       {
-        title: "Submit federal grant claim",
-        desc: "Submit pre and post EnerGuide reports plus installer invoice through the federal portal. NB Power rebate ($2,000) processed separately by your contractor. Federal cheque arrives in 6–12 weeks.",
-        duration: "6–12 weeks for federal payment",
+        title: "Receive your rebate",
+        desc: "SaveEnergyNB processes the rebate after the work and any required inspection are complete — typically a few weeks.",
+        duration: "A few weeks",
       },
     ];
   }
 
-  // PEI — Island Prosperity Fund
+  // PEI — efficiencyPEI (point-of-sale)
   if (province === "PEI") {
     return [
       {
-        title: "Apply to Island Prosperity Fund BEFORE installation",
-        desc: "Contact the PEI Department of Environment, Energy and Climate Action or visit princeedwardisland.ca to apply before any work starts. Pre-approval is required.",
-        warning: "Do not proceed with installation before receiving Island Prosperity Fund pre-approval.",
-        duration: "1–2 weeks for approval",
+        title: "Confirm the efficiencyPEI point-of-sale rebate",
+        desc: "efficiencyPEI's mini-split rebate ($900) is applied instantly at purchase through a participating retailer/installer — no pre-application needed. Central-ducted systems qualify for a higher rebate; confirm the current amount at princeedwardisland.ca.",
+        duration: "Instant at purchase",
         critical: true,
       },
       {
-        title: "Book pre-install EnerGuide assessment",
-        desc: "Required for the federal Greener Homes Grant ($5,000). Book an NRCan-registered energy advisor before installation.",
-        duration: "1–2 weeks to book",
+        title: "Know the free conversion streams are suspended",
+        desc: "The free full-conversion streams (Net Zero Free and the OHPA-linked program) are indefinitely suspended under provincial budget cuts (as of April 2026). Only already-approved households are being completed — do not count on the free stream.",
+        warning: "The free full-conversion program is not accepting new applications.",
         critical: true,
       },
       {
-        title: "Get 3 quotes from Island Prosperity approved contractors",
-        desc: "Only approved contractors qualify your installation for provincial rebates (up to $2,000). Confirm contractor approval status with the program before signing.",
+        title: "Get 3 quotes from participating PEI installers",
+        desc: "Ask each installer to confirm they apply the efficiencyPEI point-of-sale rebate and that your chosen model is eligible.",
         duration: "1–2 weeks",
       },
       {
         title: "Confirm equipment eligibility",
-        desc: "Heat pump must meet PEI program minimum efficiency standards. Confirm with your installer that the specific model is eligible before signing.",
-        warning: "Non-eligible equipment = denied rebate.",
+        desc: "Heat pump must be on the eligible product list for the point-of-sale rebate. Confirm with your installer before purchase.",
         critical: true,
       },
       {
         title: "Installation",
-        desc: "Installer handles permits and paperwork. Keep all invoices with model numbers — required for rebate claim.",
+        desc: "Installer handles permits and paperwork. Maritime Electric may require notification for electrical changes. Keep all invoices.",
         duration: "1–3 days",
       },
       {
-        title: "Post-install EnerGuide assessment",
-        desc: "Book post-assessment with same NRCan advisor. Required to claim federal Greener Homes Grant ($5,000).",
-        duration: "Within 180 days of pre-assessment",
-        critical: true,
-      },
-      {
-        title: "Submit rebate claims",
-        desc: "Provincial rebate submitted through Island Prosperity Fund portal. Federal claim submitted separately. Federal cheque in 6–12 weeks.",
-        duration: "6–12 weeks for federal payment",
+        title: "Rebate applied at purchase",
+        desc: "The point-of-sale rebate is deducted upfront — no waiting for a cheque. Confirm it appears on your invoice.",
       },
     ];
   }
 
-  // NL — NL Power / Hydro
+  // NL — takeCHARGE Oil to Electric
   if (province === "NL") {
     return [
       {
-        title: "Register with NL Hydro / NL Power BEFORE installation",
-        desc: "Contact Newfoundland and Labrador Hydro or NL Power before installation to register for the provincial heat pump incentive (up to $2,000). Installing first forfeits the provincial rebate.",
-        warning: "Provincial registration must happen before installation. No exceptions.",
+        title: "Register for takeCHARGE Oil to Electric BEFORE installation",
+        desc: "Register at takechargenl.ca (delivered by Newfoundland Power + NL Hydro) before installation. Qualifies homes replacing a whole-home oil (≥500 L/yr) or propane (≥1,000 L/yr) system. General stream up to $9,000; income-qualified up to $22,000. Installing first forfeits the rebate.",
+        warning: "Registration must happen before installation. No exceptions.",
         duration: "15–30 min",
         critical: true,
       },
       {
-        title: "Book pre-install EnerGuide assessment",
-        desc: "Required for the federal Greener Homes Grant ($5,000). Book an NRCan-registered energy advisor in NL before any work begins.",
-        duration: "1–2 weeks to book",
+        title: "Confirm your fuel qualifies",
+        desc: "You must be replacing whole-home oil (at least 500 L over 12 months) or propane (at least 1,000 L over 12 months). Have your delivery receipts ready.",
+        duration: "10 min",
         critical: true,
       },
       {
-        title: "Get 3 quotes from NL-approved contractors",
-        desc: "Use contractors approved under the provincial program. Confirm approval before signing — unapproved contractors don't qualify for the provincial rebate.",
+        title: "Get 3 quotes from participating NL contractors",
+        desc: "Use contractors participating in the takeCHARGE program. Confirm participation before signing — otherwise you don't qualify.",
         duration: "1–2 weeks",
       },
       {
         title: "Confirm cold-climate equipment eligibility",
-        desc: "NL winters require cold-climate rated units. Confirm the model meets program HSPF2 minimums before signing.",
-        warning: "Non-compliant equipment disqualifies the provincial rebate.",
+        desc: "NL winters require cold-climate rated units. Confirm the model meets program minimums before signing.",
+        warning: "Non-compliant equipment disqualifies the rebate.",
         critical: true,
       },
       {
         title: "Installation",
-        desc: "Installer handles permits. Keep all paperwork including serial numbers and AHRI certificates for claim submission.",
+        desc: "Installer handles permits. The program can cover equipment, installation, electrical panel upgrades, and oil-tank removal where needed.",
         duration: "1–3 days",
       },
       {
-        title: "Post-install EnerGuide assessment",
-        desc: "Required for the federal Greener Homes Grant. Book with same NRCan advisor within 180 days of pre-assessment.",
-        duration: "Within 180 days",
-        critical: true,
+        title: "Note: the federal Greener Homes Grant is closed",
+        desc: "The federal Canada Greener Homes Grant closed to new applicants in February 2024. There is no active federal grant to add on top of takeCHARGE.",
       },
       {
-        title: "Submit provincial + federal claims",
-        desc: "Provincial rebate submitted through NL Hydro/Power portal. Federal grant submitted separately. Federal cheque arrives in 6–12 weeks.",
-        duration: "6–12 weeks for federal payment",
+        title: "Submit your takeCHARGE claim",
+        desc: "Submit through the program portal with proof of install. Applications are typically processed in 6–8 weeks.",
+        duration: "6–8 weeks",
       },
     ];
   }
 
-  // ON — Enbridge HER+
+  // ON — Home Renovation Savings (HRS)
   if (province === "ON") {
-    const isEnbridge = heatSource === "oil"; // Enbridge HER+ requires natural gas or oil heat
     return [
-      ...(isEnbridge ? [{
-        title: "Apply to Enbridge HER+ BEFORE installation",
-        desc: "Visit enbridge.com/her-plus or call Enbridge to register before installation starts. HER+ covers up to $5,000 for eligible homeowners switching from gas/oil to heat pump.",
-        warning: "HER+ registration must precede installation. Post-install applications are not accepted.",
-        duration: "15–30 min online",
-        critical: true,
-      }] : [{
-        title: "Check local utility incentive programs",
-        desc: "Some Ontario local distribution companies (e.g. Toronto Hydro, Hydro One) offer heat pump rebates. Visit your utility's website or call to check eligibility before installation.",
-        duration: "15 min",
-      }]),
       {
-        title: "Book pre-install EnerGuide assessment",
-        desc: "Required for the federal Greener Homes Grant ($5,000). Book an NRCan-registered energy advisor before any work begins. Assessment cost covered up to $600 by the grant.",
-        duration: "1–2 weeks to book",
+        title: "Apply to Home Renovation Savings (HRS) BEFORE installation",
+        desc: "Apply at homerenovationsavings.ca before installation starts. HRS pays up to $7,500 for a cold-climate air-source heat pump and up to $12,000 for geothermal (electric/oil/propane/wood homes; gas homes $2,000/$3,000). The earlier Enbridge HER+ closed after Dec 31, 2025.",
+        warning: "HRS registration must precede installation. Post-install applications are not accepted.",
+        duration: "15–30 min online",
         critical: true,
       },
       {
-        title: "Get 3 quotes from approved contractors",
-        desc: isEnbridge
-          ? "Use Enbridge HER+ approved contractors. Confirm approval status before signing — unapproved contractors forfeit the HER+ rebate."
-          : "Get quotes from HRAI-certified contractors. Confirm they handle rebate paperwork for your local utility program.",
+        title: "Get 3 quotes from participating HRS contractors",
+        desc: "HRS requires participating contractors. Confirm status on the program site before signing any quote.",
         duration: "1–2 weeks",
       },
       {
         title: "Confirm equipment AHRI eligibility",
-        desc: "Heat pump must be AHRI certified and meet minimum HSPF2 requirements. Confirm with installer before signing.",
+        desc: "Heat pump must be AHRI certified and meet the program's minimum efficiency requirements. Confirm with your installer before signing.",
         warning: "Non-eligible equipment = denied rebate.",
         critical: true,
       },
       {
         title: "Installation",
-        desc: "Installer handles electrical permit. Mini-split: 1 day. Central: 2–3 days. Keep all invoices and equipment serial numbers.",
+        desc: "Installer handles the electrical permit. Mini-split: 1 day. Central: 2–3 days. ESA electrical inspection required post-install in Ontario. Keep all invoices and serial numbers.",
         duration: "1–3 days",
       },
       {
-        title: "Post-install EnerGuide assessment",
-        desc: "Required to claim the federal Greener Homes Grant. Book with same NRCan advisor within 180 days of pre-assessment.",
-        duration: "Within 180 days",
-        critical: true,
+        title: "Note: the federal Greener Homes Grant is closed",
+        desc: "The federal Canada Greener Homes Grant closed to new applicants in February 2024. There is no active federal grant to stack on top of HRS.",
       },
       {
-        title: "Submit claims",
-        desc: isEnbridge
-          ? "Enbridge HER+ rebate submitted through installer or portal. Federal Greener Homes claim submitted separately. Federal cheque arrives in 6–12 weeks."
-          : "Federal Greener Homes claim submitted through federal portal. Local utility rebate submitted separately per utility instructions.",
-        duration: "6–12 weeks for federal payment",
+        title: "Submit your HRS claim",
+        desc: "Submit through the HRS portal with proof of installation. The program runs through 2027.",
+        duration: "A few weeks",
       },
     ];
   }

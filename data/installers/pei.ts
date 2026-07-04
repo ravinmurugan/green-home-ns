@@ -178,10 +178,10 @@ export const peiInstallers: Installer[] = [
       certifications: 88,
     },
     description:
-      "Original member of PEI's Network of Excellence — one of the island's most credentialed heat pump installers. RSI has been installing and servicing heat pumps on PEI since the province's rebate programs launched, giving them unmatched experience with Island Prosperity Fund applications and PEI's climate-specific installation requirements.",
+      "Original member of PEI's Network of Excellence — one of the island's most credentialed heat pump installers. RSI has been installing and servicing heat pumps on PEI since the province's rebate programs launched, giving them unmatched experience with efficiencyPEI applications and PEI's climate-specific installation requirements.",
     highlights: [
       "PEI Network of Excellence — original certified member",
-      "Island Prosperity Fund applications handled end-to-end",
+      "efficiencyPEI applications handled end-to-end",
       "One of PEI's most experienced heat pump specialists",
       "Charlottetown-based, island-wide coverage",
       "Cold-climate certified for PEI winters",
@@ -223,7 +223,7 @@ export const peiInstallers: Installer[] = [
       "Full-island coverage — east to west PEI",
       "Oil-to-heat-pump transition specialist",
       "Locally owned — PEI energy company",
-      "Island Prosperity Fund rebate assistance included",
+      "efficiencyPEI rebate assistance included",
     ],
     reviewCount: 88,
     avgRating: 4.7,

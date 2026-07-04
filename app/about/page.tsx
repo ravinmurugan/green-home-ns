@@ -169,14 +169,14 @@ export default function AboutPage() {
             "ThreeBestRated",
             "Efficiency NS Approved List",
             "NB Power Approved Contractor List",
-            "Island Prosperity Fund Approved List",
+            "efficiencyPEI Approved List",
             "HRAI Member Directory",
             "NSESA Registry",
             "ECCC Registration",
             "Mitsubishi MEQ/Diamond Dealer Lists",
             "NS Power Preferred Contractor List",
             "Consumer Choice Award Records",
-            "Enbridge HER+ Contractor List",
+            "Home Renovation Savings (HRS) Contractor List",
           ].map((source) => (
             <div key={source} className="flex items-center gap-2 text-sm text-gray-700">
               <CheckCircle2 className="w-3.5 h-3.5 text-green-600 shrink-0" />
