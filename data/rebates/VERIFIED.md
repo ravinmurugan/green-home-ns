@@ -56,7 +56,7 @@ Do NOT publish a number or program name that contradicts this file. The self-hea
 
 ### PEI
 - **efficiencyPEI** (NOT "Island Prosperity Fund"). POS rebates OPEN: **$900/mini-split** (primary-confirmed; reduced from $1,200). Central-ducted is a **higher** amount but NO primary dollar figure is currently confirmable — do NOT publish "$2,500" as fact; say "higher rebate for central-ducted — confirm at princeedwardisland.ca".
-- Free full-conversion streams (Net Zero Free + OHPA) **paused Jun 2 2025 → indefinitely suspended (budget cuts, Apr 2026)**.
+- Free full-conversion streams (Net Zero Free + OHPA) **paused Jun 2 2025; still not accepting new applications as of 2026** (confirm at princeedwardisland.ca).
 - Income caps (when active): $100k (1–3), $122k (4), $129k (5+); ≥ 500 L oil prior season.
 - Source: princeedwardisland.ca point-of-sale-heat-pump-rebates
 
@@ -67,5 +67,5 @@ Do NOT publish a number or program name that contradicts this file. The self-hea
 ### Ontario
 - **Home Renovation Savings (HRS)** via Enbridge Gas + Save on Energy. HER+ closed after Dec 31 2025.
 - Air-source CCHP **up to $7,500**; geothermal **up to $12,000** (electric/oil/propane/wood homes; gas homes $2,000/$3,000).
-- Runs **through 2027** (Ontario 2025–2027 DSM plan).
+- Funding committed **through Nov 30, 2026** (part of the Ontario 2025–2027 DSM plan; only 2026 funding is secured).
 - Source: homerenovationsavings.ca ; ieso.ca Home-Renovation-Savings-Program

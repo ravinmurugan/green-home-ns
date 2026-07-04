@@ -209,7 +209,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
       },
       {
         title: "Know the free conversion streams are suspended",
-        desc: "The free full-conversion streams (Net Zero Free and the OHPA-linked program) are indefinitely suspended under provincial budget cuts (as of April 2026). Only already-approved households are being completed — do not count on the free stream.",
+        desc: "The free full-conversion streams (Net Zero Free and the OHPA-linked program) were paused June 2, 2025 and, as of 2026, are still not accepting new applications. Only already-approved households are being completed — do not count on the free stream. Confirm at princeedwardisland.ca.",
         warning: "The free full-conversion program is not accepting new applications.",
         critical: true,
       },
@@ -311,7 +311,7 @@ function getSequence(province: Province, heatSource: HeatSource, income: IncomeL
       },
       {
         title: "Submit your HRS claim",
-        desc: "Submit through the HRS portal with proof of installation. The program runs through 2027.",
+        desc: "Submit through the HRS portal with proof of installation. Program funding is committed through Nov 30, 2026 — confirm at homerenovationsavings.ca.",
         duration: "A few weeks",
       },
     ];

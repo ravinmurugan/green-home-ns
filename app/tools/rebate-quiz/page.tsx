@@ -81,7 +81,7 @@ function calcPrograms(answers: Answers): Program[] {
   // ── Prince Edward Island ───────────────────────────────────────────────────
   if (province === "PEI") {
     if (ownership === "own") {
-      programs.push({ name: "efficiencyPEI — Point-of-Sale Heat Pump Rebate", provider: "efficiencyPEI", amount: 900, color: "border-blue-500 bg-blue-50", badge: "Instant point-of-sale", note: "$900 per ductless mini-split, applied instantly at purchase. Central-ducted systems qualify for a higher rebate — confirm the current amount at princeedwardisland.ca. The free full-conversion streams are indefinitely suspended (budget cuts, Apr 2026).", applyUrl: "https://www.princeedwardisland.ca/en/topic/rebates-and-programs", applyLabel: "Details at princeedwardisland.ca" });
+      programs.push({ name: "efficiencyPEI — Point-of-Sale Heat Pump Rebate", provider: "efficiencyPEI", amount: 900, color: "border-blue-500 bg-blue-50", badge: "Instant point-of-sale", note: "$900 per ductless mini-split, applied instantly at purchase. Central-ducted systems qualify for a higher rebate — confirm the current amount at princeedwardisland.ca. The free full-conversion streams were paused June 2, 2025 and are not accepting new applications as of 2026 (confirm at princeedwardisland.ca).", applyUrl: "https://www.princeedwardisland.ca/en/topic/rebates-and-programs", applyLabel: "Details at princeedwardisland.ca" });
     }
   }
 
@@ -95,7 +95,7 @@ function calcPrograms(answers: Answers): Program[] {
   // ── Ontario ────────────────────────────────────────────────────────────────
   if (province === "ON") {
     if (ownership === "own") {
-      programs.push({ name: "Home Renovation Savings (HRS)", provider: "Enbridge Gas + Save on Energy", amount: 7500, color: "border-blue-500 bg-blue-50", badge: "up to $12,000 geothermal", note: "Up to $7,500 for a cold-climate air-source heat pump / up to $12,000 for geothermal (electric, oil, propane or wood homes; gas homes $2,000/$3,000). Runs through 2027. The earlier Enbridge HER+ closed after Dec 31 2025.", applyUrl: "https://www.homerenovationsavings.ca/", applyLabel: "Apply at homerenovationsavings.ca" });
+      programs.push({ name: "Home Renovation Savings (HRS)", provider: "Enbridge Gas + Save on Energy", amount: 7500, color: "border-blue-500 bg-blue-50", badge: "up to $12,000 geothermal", note: "Up to $7,500 for a cold-climate air-source heat pump / up to $12,000 for geothermal (electric, oil, propane or wood homes; gas homes $2,000/$3,000). Funding is committed through Nov 30, 2026 — confirm at homerenovationsavings.ca. The earlier Enbridge HER+ closed after Dec 31 2025.", applyUrl: "https://www.homerenovationsavings.ca/", applyLabel: "Apply at homerenovationsavings.ca" });
     }
     if (income === "under40" || income === "40to75") {
       programs.push({ name: "Ontario LEAP (Bill Assistance)", provider: "Ontario Energy Board", amount: 0, color: "border-amber-500 bg-amber-50", badge: "Low-income energy bills", note: "LEAP (Low-income Energy Assistance Program) helps with energy bills — not a heat-pump rebate, but worth checking. Contact your local utility for referral.", applyUrl: "https://www.oeb.ca/consumer-protection-and-privacy/getting-help-your-energy-bills/low-income-energy-assistance-program", applyLabel: "Check at oeb.ca" });
@@ -168,7 +168,7 @@ function getApplicationRoadmap(answers: Answers): RoadmapStep[] {
     return [
       { label: "Confirm efficiencyPEI point-of-sale rebate", detail: "The $900/mini-split rebate is applied instantly at purchase through a participating retailer/installer — no pre-application needed. Central-ducted is higher; confirm at princeedwardisland.ca.", critical: true },
       { label: "Get quotes from participating PEI installers", detail: "Ask each installer to confirm they apply the efficiencyPEI point-of-sale rebate.", critical: true },
-      { label: "Note: free full-conversion streams are suspended", detail: "The free Net Zero / OHPA-linked conversion streams are indefinitely suspended (budget cuts, Apr 2026). Only the paid point-of-sale rebate is open." },
+      { label: "Note: free full-conversion streams are paused", detail: "The free Net Zero / OHPA-linked conversion streams were paused June 2, 2025 and are not accepting new applications as of 2026 (confirm at princeedwardisland.ca). Only the paid point-of-sale rebate is open." },
       { label: "Select an eligible cold-climate unit", detail: "Confirm the model qualifies for the point-of-sale rebate before purchase." },
       { label: "Installation (1–3 days)", detail: "Installer pulls permits. Maritime Electric may require notification for electrical changes." },
       { label: "Rebate applied at purchase", detail: "The point-of-sale rebate is deducted upfront — no waiting for a cheque." },
@@ -192,7 +192,7 @@ function getApplicationRoadmap(answers: Answers): RoadmapStep[] {
       { label: "Get quotes from participating HRS contractors only", detail: "HRS requires participating contractors. Confirm status before signing any quote.", critical: true },
       { label: "Select a cold-climate heat pump", detail: "Air-source cold-climate (up to $7,500) or geothermal (up to $12,000). Confirm the rating in writing before signing." },
       { label: "Installation (1–3 days)", detail: "Installer handles all permits. ESA electrical inspection required post-install in Ontario." },
-      { label: "Submit your HRS claim", detail: "Through the HRS portal with proof of installation. Program runs through 2027." },
+      { label: "Submit your HRS claim", detail: "Through the HRS portal with proof of installation. Program funding is committed through Nov 30, 2026 — confirm at homerenovationsavings.ca." },
       { label: "Wait for rebate", detail: "HRS: a few weeks after claim approval." },
     ];
   }

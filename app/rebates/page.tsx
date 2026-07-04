@@ -167,12 +167,17 @@ function ProgramCard({ program }: { program: RebateProgram }) {
           </div>
           <h3 className="text-lg font-bold text-gray-900">{program.name}</h3>
         </div>
-        {program.maxAmount > 0 && (
+        {program.maxAmount > 0 && program.active ? (
           <div className="text-right shrink-0">
             <div className="text-2xl font-bold text-green-600">${program.maxAmount.toLocaleString()}</div>
             <div className="text-xs text-gray-500">max rebate</div>
           </div>
-        )}
+        ) : !program.active ? (
+          <div className="text-right shrink-0">
+            <div className="text-2xl font-bold text-gray-400">Closed</div>
+            <div className="text-xs text-gray-400">not accepting</div>
+          </div>
+        ) : null}
       </div>
       <p className="text-gray-600 text-sm leading-relaxed mb-4">{program.description}</p>
       <div className="mb-4">

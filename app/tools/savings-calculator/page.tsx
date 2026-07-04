@@ -16,7 +16,7 @@ const provinceData: Record<string, {
 }> = {
   NS:  { name: "Nova Scotia",        electricRate: 0.191, oilRate: 1.55, propaneRate: 1.20, maxRebateHP: 15000, rebateNote: "⚠️ OHPA closes Jul 31, 2026 — OHPA up to $15K (oil switch); or HEA up to $5K + Moderate Income Rebate up to $5K — efficiencyns.ca" },
   NB:  { name: "New Brunswick",      electricRate: 0.1539, oilRate: 1.52, propaneRate: 1.15, maxRebateHP: 2000,  rebateNote: "SaveEnergyNB up to $2K (base rebate open; federal OHPA registration closed Jun 30, 2026) — saveenergynb.ca" },
-  PEI: { name: "Prince Edward Is.",  electricRate: 0.172, oilRate: 1.58, propaneRate: 1.22, maxRebateHP: 900,   rebateNote: "Paid rebate open: $900 mini-split (central-ducted higher — confirm at princeedwardisland.ca); free conversion streams suspended (Apr 2026)" },
+  PEI: { name: "Prince Edward Is.",  electricRate: 0.172, oilRate: 1.58, propaneRate: 1.22, maxRebateHP: 900,   rebateNote: "Paid rebate open: $900 mini-split (central-ducted higher — confirm at princeedwardisland.ca); free conversion streams paused June 2 2025, not accepting new applications" },
   NL:  { name: "Newfoundland",       electricRate: 0.148, oilRate: 1.60, propaneRate: 1.25, maxRebateHP: 9000,  rebateNote: "takeCHARGE up to $9K (up to $22K income-qualified) — takechargenl.ca" },
   ON:  { name: "Ontario",            electricRate: 0.175, oilRate: 1.48, propaneRate: 1.10, maxRebateHP: 7500,  rebateNote: "Home Renovation Savings (HRS) up to $7.5K air-source / $12K geothermal — HER+ closed — homerenovationsavings.ca" },
 };

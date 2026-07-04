@@ -160,10 +160,10 @@ export const rebatePrograms: RebateProgram[] = [
     services: ["heat-pump"],
     maxAmount: 900,
     description:
-      "efficiencyPEI's instant point-of-sale heat pump rebates remain OPEN: $900 per ductless mini-split (reduced from $1,200). Central-ducted systems qualify for a higher rebate — confirm the current amount at princeedwardisland.ca. The FREE full-conversion streams — Net Zero Free and the federal OHPA-linked program — were paused June 2, 2025 due to overwhelming demand and, as of April 2026, are INDEFINITELY SUSPENDED under provincial budget cuts (only already-approved households are being completed). When active, the free program was income-qualified: net household income up to $100,000 (1–3 people), $122,000 (4), or $129,000 (5+), with at least 500 L of oil used the prior heating season. Check princeedwardisland.ca before counting on the free stream.",
+      "efficiencyPEI's instant point-of-sale heat pump rebates remain OPEN: $900 per ductless mini-split (reduced from $1,200). Central-ducted systems qualify for a higher rebate — confirm the current amount at princeedwardisland.ca. The FREE full-conversion streams — Net Zero Free and the federal OHPA-linked program — were paused June 2, 2025 due to overwhelming demand and, as of 2026, are still not accepting new applications (only already-approved households are being completed). Confirm current status at princeedwardisland.ca. When active, the free program was income-qualified: net household income up to $100,000 (1–3 people), $122,000 (4), or $129,000 (5+), with at least 500 L of oil used the prior heating season. Check princeedwardisland.ca before counting on the free stream.",
     eligibility: [
       "Paid point-of-sale rebates OPEN: $900 per mini-split; higher for central-ducted (confirm current amount at princeedwardisland.ca)",
-      "Free full-conversion streams indefinitely suspended (paused June 2, 2025; budget cuts confirmed April 2026)",
+      "Free full-conversion streams paused June 2, 2025; still not accepting new applications as of 2026 (confirm at princeedwardisland.ca)",
       "Free program income (when active): ≤ $100,000 (1–3 ppl), ≤ $122,000 (4), ≤ $129,000 (5+); ≥ 500 L oil prior season",
       "Check princeedwardisland.ca — free stream not accepting new applications",
     ],
