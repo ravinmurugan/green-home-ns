@@ -1,0 +1,36 @@
+[verify-rebates] OK  200 efficiency-ns-heat-pump
+[verify-rebates] OK  200 efficiency-ns-oil-to-heat-pump
+[verify-rebates] OK  200 efficiency-ns-clean-heat
+[verify-rebates] OK  200 ns-power-net-metering
+[verify-rebates] OK  200 federal-greener-homes-heat-pump
+[verify-rebates] OK  200 federal-greener-homes-solar
+[verify-rebates] OK  200 nb-power-heat-pump
+[verify-rebates] OK  200 pei-heat-pump
+[verify-rebates] OK  200 nl-heat-pump
+[verify-rebates] OK  200 enbridge-her-plus
+[verify-rebates] 10/10 reachable, wrote /Users/ravin/Desktop/green-home-ns/data/rebates/last-verified.json
+[verify-rebates] pushed timestamp update → Vercel will redeploy
+[verify-rebates] OK  200 efficiency-ns-heat-pump
+[verify-rebates] OK  200 efficiency-ns-oil-to-heat-pump
+[verify-rebates] OK  200 efficiency-ns-clean-heat
+[verify-rebates] OK  200 ns-power-net-metering
+[verify-rebates] OK  200 federal-greener-homes-heat-pump
+[verify-rebates] OK  200 federal-greener-homes-solar
+[verify-rebates] OK  200 nb-power-heat-pump
+[verify-rebates] OK  200 pei-heat-pump
+[verify-rebates] OK  200 nl-heat-pump
+[verify-rebates] OK  200 enbridge-her-plus
+[verify-rebates] 10/10 reachable, wrote /Users/ravin/Desktop/green-home-ns/data/rebates/last-verified.json
+[verify-rebates] git step skipped: Command failed: git push origin main
+[verify-rebates] OK  200 efficiency-ns-heat-pump
+[verify-rebates] OK  200 efficiency-ns-oil-to-heat-pump
+[verify-rebates] OK  200 efficiency-ns-clean-heat
+[verify-rebates] OK  200 ns-power-net-metering
+[verify-rebates] OK  200 federal-greener-homes-heat-pump
+[verify-rebates] OK  200 federal-greener-homes-solar
+[verify-rebates] OK  200 nb-power-heat-pump
+[verify-rebates] OK  200 pei-heat-pump
+[verify-rebates] OK  200 nl-heat-pump
+[verify-rebates] OK  200 enbridge-her-plus
+[verify-rebates] 10/10 reachable, wrote /Users/ravin/Desktop/green-home-ns/data/rebates/last-verified.json
+[verify-rebates] git step skipped: Command failed: git push origin main

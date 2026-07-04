@@ -20,6 +20,38 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 // Full article content keyed by slug
 const articleContent: Record<string, React.ReactNode> = {
+  "ohpa-deadline-july-31-2026": (
+    <div className="prose prose-gray max-w-none">
+      <p className="text-lg leading-relaxed text-gray-700 mb-6">
+        If you still heat your home with oil, this is the deadline that matters: <strong>July 31, 2026 is the last day to apply</strong> to the federal Oil to Heat Pump Affordability program (OHPA), according to Natural Resources Canada. After that, the most generous heat pump grant Canada has offered stops taking new applications.
+      </p>
+      <h2>What OHPA Is Worth</h2>
+      <p>OHPA provides eligible lower-to-median-income households up to <strong>$10,000</strong> toward switching from an oil furnace or boiler to an electric cold-climate heat pump. In Nova Scotia, provincial top-ups historically stacked on top of the federal amount, pushing total support as high as $15,000 for qualifying homes.</p>
+      <h2>The Nova Scotia Reality Check</h2>
+      <p>Two things are true at once, and you need both:</p>
+      <ul>
+        <li><strong>The federal application window closes July 31, 2026</strong> — a hard national deadline.</li>
+        <li><strong>Nova Scotia&apos;s OHPA funding is largely committed.</strong> Because of high demand, new NS applicants are increasingly being placed on a standby list rather than approved immediately. Funding is allocated on a first-approved basis.</li>
+      </ul>
+      <p>In plain terms: applying before July 31 keeps you in the running, but in NS you may land on a waitlist. Applying <em>now</em> — not in late July — gives you the best chance of an approval before funds are exhausted.</p>
+      <h2>Who Qualifies</h2>
+      <ul>
+        <li>You own and live in the home as your primary residence</li>
+        <li>Your home is currently heated primarily by oil (typically 500+ litres/year)</li>
+        <li>Your household income falls within the program&apos;s low-to-median threshold</li>
+        <li>Approval must be secured <strong>before</strong> installation begins — do not install first and apply later</li>
+      </ul>
+      <h2>What to Do This Week</h2>
+      <ol>
+        <li><strong>Confirm eligibility</strong> using our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a>.</li>
+        <li><strong>Get a quote from a certified installer</strong> — approval requires an eligible cold-climate system. Browse rated <a href="/installers">Nova Scotia installers</a>.</li>
+        <li><strong>Apply through Natural Resources Canada</strong> before July 31, 2026. Do not wait for the last day.</li>
+      </ol>
+      <h2>If You Miss the Window</h2>
+      <p>OHPA is not the only support. Efficiency Nova Scotia rebates and NS Power incentives remain active for cold-climate heat pumps, and income-qualified households may access enhanced provincial support. See our <a href="/rebates">current NS rebates guide</a> for what stacks after OHPA closes.</p>
+      <p className="text-sm text-gray-500 mt-6">Program details change frequently. Confirm current status and deadlines directly with Natural Resources Canada before applying. Last verified July 2026.</p>
+    </div>
+  ),
   "ohpa-program-2026-guide": (
     <div className="prose prose-gray max-w-none">
       <p className="text-lg leading-relaxed text-gray-700 mb-6">

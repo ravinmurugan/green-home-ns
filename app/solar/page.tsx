@@ -40,7 +40,7 @@ const solarFaqs = [
 export const metadata: Metadata = {
   title: "Solar Panels Atlantic Canada 2026 | GreenHomeNS",
   description:
-    "Solar guide for NS, NB, PEI, NL, and Ontario: net metering programs, up to $5,000 federal grant, province-by-province payback data, and certified installers. Updated 2026.",
+    "Solar guide for NS, NB, PEI, NL, and Ontario: net metering programs, province-by-province payback data, cost estimates, and certified installers. Updated 2026.",
 };
 
 const netMeteringPrograms = [
@@ -207,7 +207,7 @@ export default function SolarPage() {
       {/* Payback by province visual */}
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-2">Solar Payback Period by Province</h2>
-        <p className="text-gray-600 text-sm mb-5">Higher electricity rates = faster payback. Based on 10 kW system, $25K installed cost, $5K federal grant.</p>
+        <p className="text-gray-600 text-sm mb-5">Higher electricity rates = faster payback. Based on 10 kW system at $25K installed cost. (Federal Greener Homes Grant closed Feb 2024 — no grant applied.)</p>
         <div className="space-y-3 bg-white border border-gray-200 rounded-xl p-5">
           {paybackByProvince.map((p) => (
             <div key={p.province} className="flex items-center gap-4">
@@ -259,22 +259,20 @@ export default function SolarPage() {
       <section className="mb-12">
         <h2 className="text-2xl font-bold mb-4">What Does Solar Cost?</h2>
         <div className="border border-gray-300 rounded-xl overflow-hidden">
-          <div className="grid grid-cols-4 bg-gray-50 border-b border-gray-200 px-5 py-2 text-xs font-bold text-gray-600 uppercase tracking-wide">
+          <div className="grid grid-cols-3 bg-gray-50 border-b border-gray-200 px-5 py-2 text-xs font-bold text-gray-600 uppercase tracking-wide">
             <div>System Size</div>
-            <div className="hidden md:block">Best For</div>
+            <div>Best For</div>
             <div>Installed Cost</div>
-            <div>After $5K Grant</div>
           </div>
           {[
-            { size: "5 kW", home: "Small home / condo (800–1,200 sqft)", cost: "$14,000–$18,000", net: "$9,000–$13,000" },
-            { size: "8 kW", home: "Medium home (1,200–2,000 sqft)", cost: "$20,000–$26,000", net: "$15,000–$21,000" },
-            { size: "12 kW", home: "Large home / heat pump + solar bundle", cost: "$28,000–$36,000", net: "$23,000–$31,000" },
+            { size: "5 kW", home: "Small home / condo (800–1,200 sqft)", cost: "$14,000–$18,000" },
+            { size: "8 kW", home: "Medium home (1,200–2,000 sqft)", cost: "$20,000–$26,000" },
+            { size: "12 kW", home: "Large home / heat pump + solar bundle", cost: "$28,000–$36,000" },
           ].map((row, i) => (
-            <div key={row.size} className={`grid grid-cols-4 gap-2 px-5 py-4 text-sm border-b border-gray-200 last:border-b-0 ${i % 2 === 0 ? "bg-gray-50" : "bg-white"}`}>
+            <div key={row.size} className={`grid grid-cols-3 gap-2 px-5 py-4 text-sm border-b border-gray-200 last:border-b-0 ${i % 2 === 0 ? "bg-gray-50" : "bg-white"}`}>
               <div className="font-bold text-gray-900">{row.size}</div>
-              <div className="text-gray-700 hidden md:block">{row.home}</div>
+              <div className="text-gray-700">{row.home}</div>
               <div className="text-gray-900 font-medium">{row.cost}</div>
-              <div className="text-green-700 font-bold">{row.net}</div>
             </div>
           ))}
         </div>

@@ -9,6 +9,7 @@ import ScoreRadarChart from "@/components/ScoreRadarChart";
 import { JsonLd } from "@/components/JsonLd";
 import { localBusinessSchema, breadcrumbSchema } from "@/lib/schema";
 import InstallerLeadForm from "@/components/InstallerLeadForm";
+import OutboundLink from "@/components/OutboundLink";
 import type { Metadata } from "next";
 import { Installer } from "@/lib/types";
 
@@ -231,18 +232,25 @@ export default async function InstallerPage({ params }: { params: Promise<{ slug
           <div className="bg-green-600 text-white rounded-xl p-5">
             <h3 className="font-bold mb-1">Get a Quote</h3>
             <p className="text-green-100 text-sm mb-4">Visit their website to request a quote directly.</p>
-            <a
-              href={`/go/${installer.slug}`}
+            <OutboundLink
+              slug={installer.slug}
+              installerName={installer.name}
+              sponsored={installer.referral?.sponsored}
               className="block bg-white text-green-700 font-semibold text-center py-2.5 rounded-lg hover:bg-green-50 transition-colors text-sm"
             >
               Visit Website →
-            </a>
+            </OutboundLink>
             <a
               href={`tel:${installer.phone}`}
               className="block mt-2 border border-green-400 text-white font-semibold text-center py-2.5 rounded-lg hover:bg-green-700 transition-colors text-sm"
             >
               Call {installer.phone}
             </a>
+            {installer.referral?.sponsored && (
+              <p className="text-green-200/80 text-[11px] mt-3 leading-snug">
+                GreenHomeNS may earn a referral fee if you book with this installer. It never affects their score.
+              </p>
+            )}
           </div>
 
           {/* Quick facts */}

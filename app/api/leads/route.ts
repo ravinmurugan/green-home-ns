@@ -42,6 +42,26 @@ async function fireWebhook(payload: Record<string, unknown>): Promise<void> {
   }
 }
 
+// Add a newsletter signup to the Resend Audience — the mailing list the weekly
+// rebate-alert broadcast sends to. No-op unless both env vars are set.
+async function addToAudience(email: string, firstName?: string): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY;
+  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  if (!apiKey || !audienceId) return;
+  try {
+    await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({ email, first_name: firstName ?? "", unsubscribed: false }),
+    });
+  } catch (err) {
+    console.error("resend_audience_error", err);
+  }
+}
+
 async function sendNotifyEmail(lead: Lead): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_NOTIFY_EMAIL;
@@ -114,6 +134,11 @@ export async function POST(request: NextRequest) {
   // Fire-and-forget external integrations — never block or break the response.
   void fireWebhook({ ...lead, ts, ip, ua });
   void sendNotifyEmail(lead);
+  // Newsletter opt-ins go on the rebate-alert mailing list. Installer quote
+  // requests do not (they consented to a quote, not to marketing — CASL).
+  if (lead.type === "email") {
+    void addToAudience(lead.email);
+  }
 
   return NextResponse.json({ ok: true });
 }

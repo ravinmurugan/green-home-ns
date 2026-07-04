@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "ohpa-deadline-july-31-2026",
+    title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
+    excerpt:
+      "July 31, 2026 is the federal deadline to apply for the Oil to Heat Pump Affordability program — up to $10,000 to switch off oil heat. Nova Scotia funding is largely committed, so if you still heat with oil, here's exactly what to do before the window closes.",
+    date: "2026-07-04",
+    readTime: "5 min",
+    tag: "Rebates",
+    tagColor: "bg-green-100 text-green-700",
+  },
+  {
     slug: "ohpa-program-2026-guide",
     title: "OHPA 2026: Is the Oil-to-Heat-Pump Grant Still Available?",
     excerpt:

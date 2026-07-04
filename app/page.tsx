@@ -43,12 +43,13 @@ export default function HomePage() {
               Atlantic Canada &amp; Ontario — Independent Ratings
             </div>
             <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4">
-              Heat Pump &amp; Solar Installer<br />
-              <span className="gradient-text">Ratings You Can Trust</span>
+              Cut Your Heating Bill.<br />
+              <span className="gradient-text">Claim Up to $15,000 in Rebates.</span>
             </h1>
             <p className="text-green-100 text-lg mb-6 leading-relaxed">
-              Independent research across NS, NB, PEI, NL &amp; Ontario.{" "}
-              <strong className="text-white">{stats.total} rated installers</strong> — ranked by GreenHome Score, not by who pays us.
+              Nova Scotia&apos;s independent directory of certified heat pump &amp; solar installers —
+              ranked by GreenHome Score, <strong className="text-white">not by who pays us</strong>.{" "}
+              <strong className="text-white">{stats.total} installers</strong> across Atlantic Canada &amp; Ontario.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link

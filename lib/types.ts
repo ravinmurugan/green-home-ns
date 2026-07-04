@@ -38,6 +38,14 @@ export interface Installer {
   financing: boolean;
   serviceArea?: string[];
   emergency24hr?: boolean;
+  // Monetization: partner referral. When present, outbound "Get a Quote" clicks
+  // route through /go/[slug] to this tracked link. Absent → falls back to website
+  // (still tracked, but treated as a plain editorial link, not a paid one).
+  referral?: {
+    url?: string; // partner tracked landing URL; defaults to `website`
+    code?: string; // ref code appended as ?ref=CODE
+    sponsored?: boolean; // true = paid relationship → rel="sponsored", disclosure shown
+  };
 }
 
 export interface RebateProgram {
