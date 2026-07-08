@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "hspf2-rating-guide-atlantic-canada",
+    title: "What HSPF2 Rating Means — and Why It Matters for Atlantic Canada Rebates",
+    excerpt:
+      "Most rebate programs in NS, NB, and PEI require a minimum HSPF2 Region V rating. Here's what that number means, which models qualify, and how to verify before you buy.",
+    date: "2026-07-08",
+    readTime: "6 min",
+    tag: "Heat Pumps",
+    tagColor: "bg-blue-100 text-blue-700",
+  },
+  {
     slug: "ohpa-deadline-july-31-2026",
     title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
     excerpt:

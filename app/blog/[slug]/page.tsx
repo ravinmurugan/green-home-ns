@@ -20,6 +20,61 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 // Full article content keyed by slug
 const articleContent: Record<string, React.ReactNode> = {
+  "hspf2-rating-guide-atlantic-canada": (
+    <div className="prose prose-gray max-w-none">
+      <p className="text-lg leading-relaxed text-gray-700 mb-6">
+        When you get a heat pump quote in Nova Scotia, New Brunswick, or PEI, the spec sheet includes a number called HSPF2. Most homeowners ignore it. That&apos;s a mistake — because getting this number wrong could disqualify your installation from thousands of dollars in rebates, even if the unit itself is excellent.
+      </p>
+      <h2>What HSPF2 Actually Measures</h2>
+      <p>HSPF stands for <strong>Heating Seasonal Performance Factor</strong>. The &quot;2&quot; suffix indicates the updated 2023 test standard, which uses a more realistic testing protocol than the original HSPF. HSPF2 measures how efficiently a heat pump converts electricity into heat over an entire heating season — higher is better.</p>
+      <p>Think of it like kilometres-per-litre for your car, but for heat. An HSPF2 rating of 9.5 means the unit delivers 9.5 units of heat energy for every 1 unit of electrical energy consumed. A baseboard heater delivers exactly 1 unit per 1 unit of electricity — so a heat pump at HSPF2 9.5 is roughly 9.5× more efficient than your baseboards.</p>
+      <h2>The Climate Region Trap</h2>
+      <p>Here&apos;s where it gets technical: HSPF2 ratings are published for multiple climate <strong>Regions</strong> (I through V). Region IV reflects warmer climates like southern Ontario. <strong>Region V is the standard that applies to Atlantic Canada</strong> — it accounts for colder winters.</p>
+      <ul>
+        <li>A unit rated <strong>HSPF2 Region IV: 12.0</strong> might only achieve <strong>HSPF2 Region V: 6.8</strong> in NS weather</li>
+        <li>Region V ratings are lower numerically but far more representative of real Atlantic performance</li>
+        <li>Always ask for the <strong>Region V</strong> figure when comparing quotes</li>
+      </ul>
+      <p>This is the most common spec-sheet mistake. A contractor may quote you HSPF2 of 12 — and that&apos;s accurate for Region IV — but your rebate program checks the Region V value.</p>
+      <h2>What NS and Atlantic Rebate Programs Require</h2>
+      <p>Most active rebate programs in Atlantic Canada set a minimum efficiency floor. Typical thresholds:</p>
+      <ul>
+        <li><strong>Efficiency Nova Scotia (ENS) rebates:</strong> Generally require <strong>HSPF2 Region V ≥ 7.5</strong> for ductless mini-splits (verify current specs on our <a href="/rebates">rebates page</a>)</li>
+        <li><strong>OHPA (Oil to Heat Pump Affordability):</strong> Requires a cold-climate unit with documented heating capacity at -15°C and typically HSPF2 Region V ≥ 8.2</li>
+        <li><strong>NB Power Smart Saver:</strong> Units must appear on NRCan&apos;s approved product list, which cross-references efficiency ratings</li>
+        <li><strong>CleanHeat NS (income-qualified, up to $10,000):</strong> Units must appear on the Efficiency Nova Scotia qualified product list</li>
+      </ul>
+      <p>Use our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a> to confirm the current threshold for your specific program and province — these numbers shift as programs update their product lists.</p>
+      <h2>How to Verify Your Quote</h2>
+      <p>Ask your installer for these three pieces of documentation before signing anything:</p>
+      <ol>
+        <li><strong>The NRCan Product Listing:</strong> Natural Resources Canada maintains a searchable database. Look up the model number to find the official Region V HSPF2 rating.</li>
+        <li><strong>The Efficiency NS Qualified Product List:</strong> If you&apos;re applying for NS provincial rebates, your unit must appear here. A rated installer should confirm this immediately — hesitation is a red flag.</li>
+        <li><strong>Heating Capacity at -15°C:</strong> Cold-climate programs also require minimum output at low temperatures. This figure comes from the manufacturer&apos;s extended performance data, not the standard rated capacity at 8.3°C.</li>
+      </ol>
+      <h2>HSPF2 and Your Winter Bills</h2>
+      <p>Beyond rebate eligibility, HSPF2 directly predicts your heating costs. The difference between Region V ratings of 7.0 and 9.5 is roughly a 26% reduction in electricity consumption for heating — meaningful over a Nova Scotia winter.</p>
+      <p>For a 2,000 sq ft home replacing oil heat, that efficiency gap can translate to $200–$400 per year in electricity savings compared to a lower-rated unit. Over a 15-year lifespan, that&apos;s $3,000–$6,000 — often more than the price difference between mid-range and premium cold-climate models.</p>
+      <h2>Top Cold-Climate Models Commonly Installed in Atlantic Canada</h2>
+      <p>These models consistently appear on ENS and NRCan qualified lists and are carried by rated contractors in our <a href="/installers">installer directory</a>:</p>
+      <ul>
+        <li><strong>Mitsubishi Hyper-Heat (H2i series):</strong> HSPF2 Region V typically 9.0–10.5 depending on model. Rated to -30°C heating capacity.</li>
+        <li><strong>Fujitsu Halcyon XLTH series:</strong> Region V ratings in the 8.5–9.5 range. Strong track record across NS and NB.</li>
+        <li><strong>Daikin Fit / Aurora:</strong> Competitive Region V numbers with ducted options for whole-home conversions.</li>
+        <li><strong>Bosch IDS 2.0:</strong> Increasingly popular with NS installers; strong efficiency numbers at cold temperatures.</li>
+      </ul>
+      <p>Use our <a href="/heat-pumps">heat pump comparison tool</a> to filter by HSPF2 Region V rating, or take the <a href="/tools/rebate-quiz">Rebate Quiz</a> to see which rebate programs your shortlisted models qualify for.</p>
+      <h2>Quick Checklist Before You Sign</h2>
+      <ul>
+        <li>Ask for HSPF2 <strong>Region V</strong> — not Region IV</li>
+        <li>Confirm the model is on the <strong>Efficiency NS Qualified Product List</strong> (for NS rebates)</li>
+        <li>Get the <strong>heating capacity at -15°C</strong> from extended performance data</li>
+        <li>Run the <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a> to verify the current minimum rating for your program</li>
+        <li>Compare quotes through our <a href="/installers">rated installer directory</a> — good contractors flag spec issues before installation day</li>
+      </ul>
+      <p className="text-sm text-gray-500 mt-6">Rebate program efficiency thresholds are updated periodically by Efficiency Nova Scotia, NRCan, and NB Power. Always verify current requirements before purchase. Last reviewed July 2026.</p>
+    </div>
+  ),
   "ohpa-deadline-july-31-2026": (
     <div className="prose prose-gray max-w-none">
       <p className="text-lg leading-relaxed text-gray-700 mb-6">
