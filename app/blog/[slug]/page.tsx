@@ -71,6 +71,49 @@ const articleContent: Record<string, React.ReactNode> = {
       <p>Use our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a> to find what&apos;s currently active for your situation. Program availability changes frequently — never rely on information more than 30 days old.</p>
     </div>
   ),
+  "hspf2-rating-explained-ns-rebates": (
+    <div className="prose prose-gray max-w-none">
+      <p className="text-lg leading-relaxed text-gray-700 mb-6">
+        When you start shopping for a heat pump in Nova Scotia, you&apos;ll encounter two terms that look nearly identical: <strong>HSPF</strong> and <strong>HSPF2</strong>. One is the old standard; one is what rebate programs care about now. Here&apos;s what the difference is, why it matters for NS rebates, and how to make sure you&apos;re comparing apples to apples before you sign a quote.
+      </p>
+      <h2>What HSPF2 Stands For</h2>
+      <p>HSPF2 stands for <strong>Heating Seasonal Performance Factor 2</strong> — a measure of how efficiently a heat pump produces heat over an entire heating season. The higher the number, the more heat you get per unit of electricity consumed. A unit rated HSPF2 8.0 delivers roughly 8 units of heat for every 1 unit of electricity it draws, averaged across the season.</p>
+      <h2>Why "2"? What Changed from HSPF to HSPF2</h2>
+      <p>In 2023, the Air-Conditioning, Heating, and Refrigeration Institute (AHRI) updated its test standard to AHRI 210/240-2023. The new test uses wider temperature ranges and test conditions that better reflect real-world performance in cold climates.</p>
+      <p>The practical result: the same heat pump scores roughly <strong>10–15% lower</strong> under HSPF2 than it did under the old HSPF test. A unit once rated HSPF 10.0 may come in at HSPF2 8.2–8.7 — not because it got worse, but because the ruler changed.</p>
+      <p>This matters enormously for comparison shopping. Never compare an HSPF number directly to an HSPF2 number — you&apos;ll misread the efficiency gap and potentially pick the wrong unit.</p>
+      <h2>What HSPF2 Rating Do NS Rebates Require?</h2>
+      <p>Efficiency Nova Scotia cold-climate rebate programs currently require a minimum <strong>HSPF2 of 6.6 in Climate Zone V</strong> — the climate zone that applies to Atlantic Canada. The "Region V" or "Zone V" designation is significant: it is the most demanding zone, calibrated for the coldest climates, and gives you the most realistic picture of how a unit will actually perform in NS winters.</p>
+      <ul>
+        <li><strong>HSPF2 ≥ 6.6</strong>: Meets current NS rebate minimums</li>
+        <li><strong>HSPF2 ≥ 8.0</strong>: Strong efficiency; well above minimums</li>
+        <li><strong>HSPF2 ≥ 10.0</strong>: Top-tier performance; lowest operating costs</li>
+      </ul>
+      <p>Always verify current thresholds with Efficiency Nova Scotia directly before purchase — program specifications can change between rebate cycles.</p>
+      <h2>How to Find a Heat Pump&apos;s HSPF2 Rating</h2>
+      <p>Three reliable sources, in order of authority:</p>
+      <ol>
+        <li><strong>The AHRI Directory</strong> (ahridirectory.org) — the definitive database of certified equipment. Search by model number for verified ratings.</li>
+        <li><strong>The manufacturer&apos;s spec sheet</strong> — look for "HSPF2" explicitly. If you only see "HSPF," the page may not be updated; cross-check with the AHRI directory.</li>
+        <li><strong>Your installer&apos;s proposal</strong> — any installer quoting for an NS rebate program should list the HSPF2 Zone V rating. If the quote only shows HSPF, ask for the HSPF2 figure before signing.</li>
+      </ol>
+      <h2>Common Cold-Climate Models in Atlantic Canada</h2>
+      <p>These models are regularly installed in NS and NB and exceed rebate thresholds. Ratings are approximate — verify via the AHRI directory for the specific model and outdoor unit combination:</p>
+      <ul>
+        <li><strong>Mitsubishi Hyper-Heat (H2i) series</strong> — HSPF2 typically 8.5–11.0, rated to -30°C</li>
+        <li><strong>Fujitsu Halcyon AOU series</strong> — HSPF2 typically 8.0–10.5, rated to -25°C</li>
+        <li><strong>Daikin Fit</strong> — HSPF2 typically 8.0–9.5, rated to -25°C</li>
+        <li><strong>LG ThermaV / Art Cool</strong> — HSPF2 typically 8.5–10.0, rated to -25°C</li>
+      </ul>
+      <p>All of these are classified as cold-climate units appropriate for Atlantic Canada winters. See our <a href="/heat-pumps">heat pump comparison guide</a> for side-by-side specs.</p>
+      <h2>Why a Higher HSPF2 Saves Real Money</h2>
+      <p>The math is direct: a heat pump with HSPF2 10.0 costs about 25% less to operate than one rated HSPF2 8.0, all else equal. On a typical NS home spending $1,400–$1,800/year on electric heat, that&apos;s $350–$450 in annual savings — every year, for the 15–20 year life of the system.</p>
+      <p>Higher-HSPF2 units typically cost $500–$1,500 more upfront. Most homeowners recoup that premium within 2–4 years through lower NS Power bills. Over the system&apos;s lifetime, the efficiency gap pays for itself several times over.</p>
+      <h2>Check Eligibility Before You Buy</h2>
+      <p>Use our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a> to confirm which NS, NB, or PEI programs you qualify for. Rated <a href="/installers">installers in our directory</a> are expected to propose cold-climate equipment that meets program specs — if a quote doesn&apos;t list HSPF2, ask before you proceed. For a full breakdown of what rebates stack in your province, see our <a href="/rebates">current rebates guide</a>.</p>
+      <p className="text-sm text-gray-500 mt-6">Program specifications change. Always verify HSPF2 minimums directly with Efficiency Nova Scotia (efficiencyns.ca) before purchase. Last verified July 2026.</p>
+    </div>
+  ),
   "heat-pump-winter-performance-atlantic": (
     <div className="prose prose-gray max-w-none">
       <p className="text-lg leading-relaxed text-gray-700 mb-6">

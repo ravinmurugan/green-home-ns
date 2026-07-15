@@ -10,6 +10,15 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "hspf2-rating-explained-ns-rebates",
+    title: "HSPF2 Rating Explained: What It Means and Why NS Rebates Require It",
+    excerpt: "HSPF vs HSPF2: the test standard changed in 2023 and rebate programs now specify which number you need. Here's how to read the rating, find the spec, and pick a qualifying unit.",
+    date: "2026-07-15",
+    readTime: "6 min",
+    tag: "Heat Pumps",
+    tagColor: "bg-blue-100 text-blue-700",
+  },
+  {
     slug: "ohpa-deadline-july-31-2026",
     title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
     excerpt:
