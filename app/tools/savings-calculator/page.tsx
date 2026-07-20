@@ -14,7 +14,7 @@ const provinceData: Record<string, {
   maxRebateHP: number;
   rebateNote: string;
 }> = {
-  NS:  { name: "Nova Scotia",        electricRate: 0.191, oilRate: 1.55, propaneRate: 1.20, maxRebateHP: 15000, rebateNote: "⚠️ OHPA closes Jul 31, 2026 — OHPA up to $15K (oil switch); or HEA up to $5K + Moderate Income Rebate up to $5K — efficiencyns.ca" },
+  NS:  { name: "Nova Scotia",        electricRate: 0.191, oilRate: 1.55, propaneRate: 1.20, maxRebateHP: 10000, rebateNote: "⚠️ OHPA CLOSED Jul 2, 2026 (funding allocated) — HEA up to $5K; Moderate Income households: HEA + Moderate Income Rebate up to $10K — efficiencyns.ca" },
   NB:  { name: "New Brunswick",      electricRate: 0.1539, oilRate: 1.52, propaneRate: 1.15, maxRebateHP: 2000,  rebateNote: "SaveEnergyNB up to $2K (base rebate open; federal OHPA registration closed Jun 30, 2026) — saveenergynb.ca" },
   PEI: { name: "Prince Edward Is.",  electricRate: 0.172, oilRate: 1.58, propaneRate: 1.22, maxRebateHP: 900,   rebateNote: "Paid rebate open: $900 mini-split (central-ducted higher — confirm at princeedwardisland.ca); free conversion streams paused June 2 2025, not accepting new applications" },
   NL:  { name: "Newfoundland",       electricRate: 0.148, oilRate: 1.60, propaneRate: 1.25, maxRebateHP: 9000,  rebateNote: "takeCHARGE up to $9K (up to $22K income-qualified) — takechargenl.ca" },

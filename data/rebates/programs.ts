@@ -27,16 +27,15 @@ export const rebatePrograms: RebateProgram[] = [
     services: ["heat-pump"],
     maxAmount: 15000,
     description:
-      "⚠️ OHPA closes July 31, 2026 — apply now. For homeowners replacing oil heating with an electric heat pump as the primary heat source, the Oil to Heat Pump Affordability Program (OHPA) provides an upfront advance payment of up to $15,000 — the federal base is up to $10,000, raised to up to $15,000 through the Nova Scotia co-delivery top-up. Deadline to apply: July 31, 2026. Note: NS funding is fully committed — new applicants are placed on a standby list, so apply as early as possible. Homeowners not on oil can instead pursue the Home Energy Assessment (HEA) rebate of up to $5,000.",
+      "⚠️ CLOSED July 2, 2026 — funding fully allocated. The Oil to Heat Pump Affordability Program (OHPA), which provided up to $15,000 for oil-to-heat-pump conversions, closed to new applicants on July 2, 2026 when funding was fully committed ahead of the original July 31 deadline. Homeowners already on the standby list will continue to be reviewed if additional funding becomes available. For new applicants, the current path is the Home Energy Assessment (HEA) rebate (up to $5,000) or, for moderate-income households, HEA + Moderate Income Rebate (up to $10,000 combined). See efficiencyns.ca for current offerings.",
     eligibility: [
-      "⚠️ Application deadline: July 31, 2026 (funding fully committed — new applicants go on a standby list)",
-      "Current oil heat user replacing with a heat pump as the primary source",
-      "Installed by a certified Refrigeration & Air Conditioning Mechanic (RACM)",
-      "Cold-climate heat pump: HSPF2 Region V ≥ 6.6 and SEER2 ≥ 15.2",
-      "Income-qualified households may also qualify for HomeWarming (free upgrades) or the Moderate Income Rebate (up to $5,000)",
+      "⚠️ CLOSED to new applicants July 2, 2026 — funding fully allocated ahead of original July 31 deadline",
+      "Existing standby applicants will be reviewed if additional funding becomes available",
+      "New applicants: see Home Energy Assessment (HEA) rebate — up to $5,000",
+      "Moderate-income households: HEA + Moderate Income Rebate — up to $10,000 combined",
     ],
     url: "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/",
-    active: true,
+    active: false,
   },
   {
     id: "efficiency-ns-homewarming",
@@ -223,9 +222,9 @@ export function getRebatesByProvince(province: string): RebateProgram[] {
 }
 
 export const totalMaxRebate = {
-  heatPump: 15000, // OHPA up to $15,000 combined (up to $5,000 provincial + up to $10,000 federal), income + oil qualified; standard $3,000 stream closed Dec 2025
+  heatPump: 10000, // OHPA closed July 2, 2026; max now HEA $5K + Moderate Income Rebate $5K (NS, income-qualified); standard HEA $5K
   solar: 0,        // No active federal upfront grant — net metering savings ongoing
-  both: 15000,
+  both: 10000,
 };
 
 export interface ProvinceComparisonRow {
@@ -238,7 +237,7 @@ export interface ProvinceComparisonRow {
 }
 
 export const provinceComparison: ProvinceComparisonRow[] = [
-  { province: "NS",  heatPumpProvincial: 5000, heatPumpFederal: 10000, incomeBonus: 0, solarFederal: 0, totalMax: 15000 },
+  { province: "NS",  heatPumpProvincial: 5000, heatPumpFederal: 0, incomeBonus: 5000, solarFederal: 0, totalMax: 10000 },
   { province: "NB",  heatPumpProvincial: 2000, heatPumpFederal: 0, incomeBonus: 0,     solarFederal: 0, totalMax: 2000  },
   { province: "PEI", heatPumpProvincial: 900, heatPumpFederal: 0, incomeBonus: 0,     solarFederal: 0, totalMax: 900  },
   { province: "NL",  heatPumpProvincial: 9000, heatPumpFederal: 0, incomeBonus: 0,     solarFederal: 0, totalMax: 9000  },
