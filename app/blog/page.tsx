@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "hspf2-rating-explained-ns-rebates",
+    title: "HSPF2 Rating Explained: What It Means and Why It Unlocks Atlantic Canada Rebates",
+    excerpt:
+      "HSPF2 is the efficiency score that gatekeeps heat pump rebates in NS, NB, and PEI. Here's what the number actually means, how it differs from old HSPF, and the minimum score you need.",
+    date: "2026-07-22",
+    readTime: "7 min",
+    tag: "Heat Pumps",
+    tagColor: "bg-blue-100 text-blue-700",
+  },
+  {
     slug: "ohpa-deadline-july-31-2026",
     title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
     excerpt:
