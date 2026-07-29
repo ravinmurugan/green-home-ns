@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "hspf2-rating-explained-ns-rebates",
+    title: "HSPF2 Rating Explained: What It Means and Why It Determines Your NS Rebate",
+    excerpt:
+      "HSPF2 is the efficiency number that decides your NS rebate eligibility. Here's what it means, how it differs from old HSPF, and which score you need to qualify.",
+    date: "2026-07-29",
+    readTime: "5 min",
+    tag: "Heat Pumps",
+    tagColor: "bg-blue-100 text-blue-700",
+  },
+  {
     slug: "ohpa-deadline-july-31-2026",
     title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
     excerpt:

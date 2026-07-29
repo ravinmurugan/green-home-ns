@@ -71,6 +71,52 @@ const articleContent: Record<string, React.ReactNode> = {
       <p>Use our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a> to find what&apos;s currently active for your situation. Program availability changes frequently — never rely on information more than 30 days old.</p>
     </div>
   ),
+  "hspf2-rating-explained-ns-rebates": (
+    <div className="prose prose-gray max-w-none">
+      <p className="text-lg leading-relaxed text-gray-700 mb-6">
+        If you&apos;ve been shopping for a heat pump in Nova Scotia, you&apos;ve seen &ldquo;HSPF2&rdquo; on spec sheets and in rebate program requirements — and probably skimmed past it. That&apos;s a mistake. Your heat pump&apos;s HSPF2 rating is the single most important number for determining whether you qualify for provincial and federal rebates, and it directly predicts your annual heating bill. Here&apos;s everything a Nova Scotia homeowner needs to know.
+      </p>
+      <h2>What Is HSPF2?</h2>
+      <p>HSPF2 stands for <em>Heating Seasonal Performance Factor 2</em>. It measures how efficiently a heat pump delivers heat over an entire heating season — specifically, how many BTUs of heat you get per watt-hour of electricity consumed.</p>
+      <p>Higher is always better. A unit with an HSPF2 of 9.0 produces 9 BTUs of heat for every watt-hour of electricity — roughly three times more efficient than a standard electric baseboard heater, which operates at the equivalent of HSPF2 3.4. That gap translates directly to your monthly NS Power bill.</p>
+      <h2>HSPF2 vs. the Old HSPF Rating</h2>
+      <p>Until 2023, manufacturers rated heat pumps using HSPF (without the &ldquo;2&rdquo;). The updated standard changed the test conditions to better reflect real-world usage — notably cooler indoor air temperatures and higher fan speeds. As a result, HSPF2 numbers run roughly 15% lower than the old HSPF for the same physical unit.</p>
+      <p>This matters because older marketing materials, comparison websites, and even some installer quotes still use the old HSPF rating. A unit advertised as &ldquo;HSPF 10&rdquo; should score approximately HSPF2 8.5 on the new scale. When comparing units or checking <a href="/rebates">rebate eligibility</a>, always confirm which standard is being quoted.</p>
+      <h2>The NS Rebate Threshold: What Score Do You Need?</h2>
+      <p>Efficiency Nova Scotia (ENS) requires a minimum <strong>HSPF2 of 6.1</strong> for cold-climate split-system heat pumps to qualify for rebates. The federal OHPA program used the same baseline before its July 2026 close. Some enhanced rebate tiers require higher ratings — up to HSPF2 9.0 or above for the highest-tier CleanHeat incentives available to income-qualified households.</p>
+      <ul>
+        <li><strong>HSPF2 ≥ 6.1</strong> — Minimum for ENS and most provincial rebate programs</li>
+        <li><strong>HSPF2 ≥ 8.5</strong> — Qualifies for enhanced rebate tiers in most current programs</li>
+        <li><strong>HSPF2 &lt; 6.1</strong> — No provincial rebate eligibility, regardless of brand or installer</li>
+      </ul>
+      <p>This means the <strong>$3,000 ENS base rebate</strong> and the <strong>up to $10,000 CleanHeat income-qualified rebate</strong> are both off the table if your installer quotes you a unit below that minimum threshold. Use our <a href="/tools/rebate-quiz">Rebate Eligibility Quiz</a> to see which tiers apply to your household.</p>
+      <h2>Why Cold-Climate Heat Pumps Score Higher</h2>
+      <p>Standard heat pumps lose efficiency dramatically below 0°C — and their HSPF2 rating reflects that drop. Cold-climate models (Mitsubishi Hyper-Heat, Fujitsu Halcyon, Daikin Fit, Bosch Compress 3000) maintain high efficiency at low temperatures through enhanced inverter compressor technology. Because they keep working well at -15°C and below, their seasonal efficiency scores are meaningfully higher.</p>
+      <p>For Atlantic Canada, a cold-climate unit isn&apos;t just a nice upgrade — it&apos;s the correct choice for both performance and rebate eligibility. Nova Scotia winters regularly hit -10°C to -15°C, and the efficiency gap between standard and cold-climate models shows up on your heating bill every January. Browse <a href="/heat-pumps">cold-climate models</a> approved for NS rebates on our site.</p>
+      <h2>How to Find the HSPF2 Rating Before You Buy</h2>
+      <p>Three reliable sources, in order of authority:</p>
+      <ol>
+        <li><strong>The AHRI Directory</strong> (ahridirectory.org) — the authoritative database of certified ratings for every heat pump model on the market</li>
+        <li><strong>The manufacturer&apos;s spec sheet</strong> — look specifically for the &ldquo;HSPF2&rdquo; line, not HSPF</li>
+        <li><strong>Efficiency Nova Scotia&apos;s approved product list</strong> — models listed here have already cleared the minimum threshold</li>
+      </ol>
+      <p>Ask any installer for the AHRI certificate number for the specific model they&apos;re quoting. If they can&apos;t provide it, that&apos;s a red flag. Every <a href="/installers">installer in our rated NS directory</a> quotes AHRI-certified systems.</p>
+      <h2>HSPF2 Quick Reference</h2>
+      <table>
+        <thead>
+          <tr><th>HSPF2 Score</th><th>What It Means for NS Homeowners</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Below 6.1</td><td>No rebate eligibility in NS; avoid for new installs</td></tr>
+          <tr><td>6.1 – 7.5</td><td>Base ENS rebate eligible; entry-level cold-climate units</td></tr>
+          <tr><td>7.6 – 8.9</td><td>Mid-tier efficiency; most current cold-climate models</td></tr>
+          <tr><td>9.0 and above</td><td>Top-tier; qualifies for all ENS/CleanHeat rebate levels</td></tr>
+        </tbody>
+      </table>
+      <p>Not sure where your quoted unit falls? Our <a href="/tools/rebate-quiz">Rebate Quiz</a> walks through eligibility step by step, and our <a href="/solar">solar and efficiency tools</a> can help you model the full savings picture.</p>
+      <p className="text-sm text-gray-500 mt-6">Program thresholds are confirmed against the ENS approved product list and AHRI directory as of July 2026. Always verify current requirements with Efficiency Nova Scotia before purchase — thresholds can change when new program rounds open.</p>
+    </div>
+  ),
   "heat-pump-winter-performance-atlantic": (
     <div className="prose prose-gray max-w-none">
       <p className="text-lg leading-relaxed text-gray-700 mb-6">
