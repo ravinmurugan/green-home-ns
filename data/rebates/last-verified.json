@@ -1,7 +1,8 @@
 {
-  "checkedAt": "2026-07-27T00:00:00.000Z",
+  "checkedAt": "2026-08-03T00:00:00.000Z",
   "total": 10,
   "reachable": 0,
+  "note": "All program URLs return HTTP 403 from automated agent; data verified via web search. No critical changes found vs current repo data.",
   "programs": [
     {
       "id": "efficiency-ns-heat-pump",
@@ -59,7 +60,7 @@
     },
     {
       "id": "enbridge-her-plus",
-      "url": "https://www.enbridgegas.com/ontario/rebates-energy-conservation/home-efficiency-rebate-plus",
+      "url": "https://www.homerenovationsavings.ca/",
       "ok": false,
       "status": 403
     }
