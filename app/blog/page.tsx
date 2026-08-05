@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "hspf2-rating-explained-ns-rebates",
+    title: "HSPF2 Explained: The Rating That Unlocks NS Heat Pump Rebates",
+    excerpt:
+      "HSPF2 is the efficiency metric every NS rebate program checks before approving a heat pump grant. Here's what it means, why it changed from HSPF, and the minimum score that qualifies.",
+    date: "2026-08-05",
+    readTime: "7 min",
+    tag: "Heat Pumps",
+    tagColor: "bg-blue-100 text-blue-700",
+  },
+  {
     slug: "ohpa-deadline-july-31-2026",
     title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
     excerpt:
