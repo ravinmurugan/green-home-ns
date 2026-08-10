@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-08-03T00:00:00.000Z",
+  "checkedAt": "2026-08-10T00:00:00.000Z",
   "total": 10,
   "reachable": 0,
-  "note": "All program URLs return HTTP 403 from automated agent; data verified via web search. No critical changes found vs current repo data.",
+  "note": "All program URLs return HTTP 403 from automated agent; data verified via web search. No critical changes found vs current repo data. NB Power rate flagged for manual review: CER reports ~11.7¢/kWh (post-April 2026 4.29% hike) vs. 15.39¢ in repo — discrepancy likely reflects energy-charge-only vs. all-in delivered rate; recommend verifying against an actual NB Power tariff schedule.",
   "programs": [
     {
       "id": "efficiency-ns-heat-pump",
