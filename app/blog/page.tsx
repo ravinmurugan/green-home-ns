@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 
 export const posts = [
   {
+    slug: "heat-pump-vs-electric-baseboard-cost",
+    title: "Heat Pump vs. Electric Baseboard: Real Cost Comparison for Atlantic Canada",
+    excerpt:
+      "Running electric baseboard heat costs 2–3× more than a cold-climate heat pump in NS, NB, and PEI. We break down the numbers so you can calculate your own payback.",
+    date: "2026-08-12",
+    readTime: "7 min",
+    tag: "Heat Pumps",
+    tagColor: "bg-blue-100 text-blue-700",
+  },
+  {
     slug: "ohpa-deadline-july-31-2026",
     title: "OHPA Closes July 31, 2026: Last Call for the Oil-to-Heat-Pump Grant",
     excerpt:
