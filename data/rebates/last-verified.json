@@ -1,68 +1,78 @@
 {
-  "checkedAt": "2026-08-10T00:00:00.000Z",
+  "checkedAt": "2026-08-17T00:00:00.000Z",
   "total": 10,
   "reachable": 0,
-  "note": "All program URLs return HTTP 403 from automated agent; data verified via web search. No critical changes found vs current repo data. NB Power rate flagged for manual review: CER reports ~11.7¢/kWh (post-April 2026 4.29% hike) vs. 15.39¢ in repo — discrepancy likely reflects energy-charge-only vs. all-in delivered rate; recommend verifying against an actual NB Power tariff schedule.",
+  "note": "All program URLs blocked by egress proxy (second consecutive week). No live verification possible. Rebate data unchanged from prior verified state. Outstanding manual review item (carried from Aug 10 run): NB Power rate — CER data suggests ~11.7¢/kWh post-April 2026 hike vs. 15.39¢ in repo; discrepancy may reflect energy-charge-only vs. all-in delivered rate. Recommend verifying against an actual NB Power tariff schedule. Manual review of all program URLs recommended.",
   "programs": [
     {
       "id": "efficiency-ns-heat-pump",
       "url": "https://www.efficiencyns.ca/programs-rebates/home-heating-system-rebates",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "efficiency-ns-oil-to-heat-pump",
       "url": "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "efficiency-ns-clean-heat",
       "url": "https://www.efficiencyns.ca/residential/heating-cooling/heat-pumps/",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "ns-power-net-metering",
       "url": "https://www.nspower.ca/your-home/save-money-energy/make-own-energy/self-generating-option",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "federal-greener-homes-heat-pump",
       "url": "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "federal-greener-homes-solar",
       "url": "https://www.canada.ca/en/natural-resources-canada/news/2021/05/canada-greener-homes-grant.html",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "nb-power-heat-pump",
       "url": "https://www.saveenergynb.ca/for-home/enhanced-energy-savings-program/",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "pei-heat-pump",
       "url": "https://www.princeedwardisland.ca/en/topic/rebates-and-programs",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "nl-heat-pump",
       "url": "https://takechargenl.ca/oiltoelectric/",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     },
     {
       "id": "enbridge-her-plus",
       "url": "https://www.homerenovationsavings.ca/",
       "ok": false,
-      "status": 403
+      "status": 0,
+      "error": "EGRESS_BLOCKED"
     }
   ]
 }
