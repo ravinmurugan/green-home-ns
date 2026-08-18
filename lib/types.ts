@@ -46,6 +46,7 @@ export interface Installer {
     code?: string; // ref code appended as ?ref=CODE
     sponsored?: boolean; // true = paid relationship → rel="sponsored", disclosure shown
   };
+  note?: string; // internal editorial note, e.g. "status: draft — needs verification"
 }
 
 export interface RebateProgram {
